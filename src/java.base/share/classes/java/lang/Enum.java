@@ -283,8 +283,10 @@ public abstract class Enum<E extends Enum<E>>
      *         is null
      * @since 1.5
      */
-    public static <T extends Enum<T>> @PolyValue T valueOf(Class<T> enumClass,
-                                                @PolyValue String name) {
+    // Not @PolyValue: a @PolyValue T result replaces the qualifier of T, so a generic method could
+    // not return the result as its own type variable T.
+    public static <T extends Enum<T>> T valueOf(Class<T> enumClass,
+                                                String name) {
         T result = enumClass.enumConstantDirectory().get(name);
         if (result != null)
             return result;
