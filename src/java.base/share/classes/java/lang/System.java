@@ -1124,6 +1124,7 @@ public final @UsesObjectEquals class System {
      * @see    #getenv()
      * @see    ProcessBuilder#environment()
      */
+    @CFComment("purity: assumes that the permission check of a security manager has no side effects")
     @Pure
     public static @Nullable String getenv(String name) {
         @SuppressWarnings("removal")
@@ -1175,7 +1176,8 @@ public final @UsesObjectEquals class System {
      * @see    ProcessBuilder#environment()
      * @since  1.5
      */
-    @Pure
+    @CFComment("purity: not @Pure, because the specification permits a new view for each call")
+    @SideEffectFree
     public static java.util.Map<String,String> getenv() {
         @SuppressWarnings("removal")
         SecurityManager sm = getSecurityManager();
