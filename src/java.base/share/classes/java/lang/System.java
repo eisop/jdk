@@ -525,6 +525,7 @@ public final @UsesObjectEquals class System {
      *          the current time and midnight, January 1, 1970 UTC.
      * @see     java.util.Date
      */
+    @SideEffectFree
     @IntrinsicCandidate
     public static native long currentTimeMillis();
 
@@ -569,6 +570,7 @@ public final @UsesObjectEquals class System {
      *         high-resolution time source, in nanoseconds
      * @since 1.5
      */
+    @SideEffectFree
     @IntrinsicCandidate
     public static native long nanoTime();
 

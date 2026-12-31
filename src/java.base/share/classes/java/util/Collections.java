@@ -5563,6 +5563,7 @@ public class Collections {
      *         the {@code Comparable} interface.
      * @see Comparable
      */
+    @SideEffectFree
     @SuppressWarnings("unchecked")
     public static <T> Comparator<T> reverseOrder() {
         return (Comparator<T>) ReverseComparator.REVERSE_ORDER;
@@ -5610,6 +5611,7 @@ public class Collections {
      *         specified comparator.
      * @since 1.5
      */
+    @SideEffectFree
     @SuppressWarnings("unchecked")
     public static <T> Comparator<T> reverseOrder(@Nullable Comparator<T> cmp) {
         if (cmp == null) {

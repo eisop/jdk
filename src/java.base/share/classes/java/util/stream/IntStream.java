@@ -893,6 +893,7 @@ public interface IntStream extends BaseStream<Integer, IntStream> {
      *
      * @return a stream builder
      */
+    @SideEffectFree
     public static Builder builder() {
         return new Streams.IntStreamBuilderImpl();
     }
@@ -902,6 +903,7 @@ public interface IntStream extends BaseStream<Integer, IntStream> {
      *
      * @return an empty sequential stream
      */
+    @SideEffectFree
     public static IntStream empty() {
         return StreamSupport.intStream(Spliterators.emptyIntSpliterator(), false);
     }
@@ -912,6 +914,7 @@ public interface IntStream extends BaseStream<Integer, IntStream> {
      * @param t the single element
      * @return a singleton sequential stream
      */
+    @SideEffectFree
     public static IntStream of(int t) {
         return StreamSupport.intStream(new Streams.IntStreamBuilderImpl(t), false);
     }
@@ -922,6 +925,7 @@ public interface IntStream extends BaseStream<Integer, IntStream> {
      * @param values the elements of the new stream
      * @return the new stream
      */
+    @SideEffectFree
     public static IntStream of(int... values) {
         return Arrays.stream(values);
     }
@@ -948,6 +952,7 @@ public interface IntStream extends BaseStream<Integer, IntStream> {
      *          a new element
      * @return a new sequential {@code IntStream}
      */
+    @SideEffectFree
     public static IntStream iterate(final int seed, final IntUnaryOperator f) {
         Objects.requireNonNull(f);
         Spliterator.OfInt spliterator = new Spliterators.AbstractIntSpliterator(Long.MAX_VALUE,
@@ -1009,6 +1014,7 @@ public interface IntStream extends BaseStream<Integer, IntStream> {
      * @return a new sequential {@code IntStream}
      * @since 9
      */
+    @SideEffectFree
     public static IntStream iterate(int seed, IntPredicate hasNext, IntUnaryOperator next) {
         Objects.requireNonNull(next);
         Objects.requireNonNull(hasNext);
@@ -1061,6 +1067,7 @@ public interface IntStream extends BaseStream<Integer, IntStream> {
      * @param s the {@code IntSupplier} for generated elements
      * @return a new infinite sequential unordered {@code IntStream}
      */
+    @SideEffectFree
     public static IntStream generate(IntSupplier s) {
         Objects.requireNonNull(s);
         return StreamSupport.intStream(
@@ -1084,6 +1091,7 @@ public interface IntStream extends BaseStream<Integer, IntStream> {
      * @return a sequential {@code IntStream} for the range of {@code int}
      *         elements
      */
+    @SideEffectFree
     public static IntStream range(int startInclusive, int endExclusive) {
         if (startInclusive >= endExclusive) {
             return empty();
@@ -1110,6 +1118,7 @@ public interface IntStream extends BaseStream<Integer, IntStream> {
      * @return a sequential {@code IntStream} for the range of {@code int}
      *         elements
      */
+    @SideEffectFree
     public static IntStream rangeClosed(int startInclusive, int endInclusive) {
         if (startInclusive > endInclusive) {
             return empty();
@@ -1152,6 +1161,7 @@ public interface IntStream extends BaseStream<Integer, IntStream> {
      * @param b the second stream
      * @return the concatenation of the two input streams
      */
+    @SideEffectFree
     public static IntStream concat(IntStream a, IntStream b) {
         Objects.requireNonNull(a);
         Objects.requireNonNull(b);

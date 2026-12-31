@@ -226,6 +226,7 @@ public final @UsesObjectEquals class Objects {
      * @return {@code obj} if not {@code null}
      * @throws NullPointerException if {@code obj} is {@code null}
      */
+    @SideEffectFree
     @CFComment({"lock: TODO: treat like other nullness assertion methods in the Checker Framework."})
     @EnsuresNonNull("#1")
     public static <T> @NonNull T requireNonNull(@NonNull T obj) {
@@ -315,6 +316,7 @@ public final @UsesObjectEquals class Objects {
      *        {@code defaultObj} is {@code null}
      * @since 9
      */
+    @SideEffectFree
     public static <T> @NonNull T requireNonNullElse(@Nullable T obj, @NonNull T defaultObj) {
         return (obj != null) ? obj : requireNonNull(defaultObj, "defaultObj");
     }

@@ -240,6 +240,7 @@ public final class UUID implements java.io.Serializable, Comparable<UUID> {
      *          described in {@link #toString}
      *
      */
+    @SideEffectFree
     public static UUID fromString(String name) {
         if (name.length() == 36) {
             char ch1 = name.charAt(8);

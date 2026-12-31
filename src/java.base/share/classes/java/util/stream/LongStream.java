@@ -882,6 +882,7 @@ public interface LongStream extends BaseStream<Long, LongStream> {
      *
      * @return a stream builder
      */
+    @SideEffectFree
     public static Builder builder() {
         return new Streams.LongStreamBuilderImpl();
     }
@@ -891,6 +892,7 @@ public interface LongStream extends BaseStream<Long, LongStream> {
      *
      * @return an empty sequential stream
      */
+    @SideEffectFree
     public static LongStream empty() {
         return StreamSupport.longStream(Spliterators.emptyLongSpliterator(), false);
     }
@@ -901,6 +903,7 @@ public interface LongStream extends BaseStream<Long, LongStream> {
      * @param t the single element
      * @return a singleton sequential stream
      */
+    @SideEffectFree
     public static LongStream of(long t) {
         return StreamSupport.longStream(new Streams.LongStreamBuilderImpl(t), false);
     }
@@ -911,6 +914,7 @@ public interface LongStream extends BaseStream<Long, LongStream> {
      * @param values the elements of the new stream
      * @return the new stream
      */
+    @SideEffectFree
     public static LongStream of(long... values) {
         return Arrays.stream(values);
     }
@@ -937,6 +941,7 @@ public interface LongStream extends BaseStream<Long, LongStream> {
      *          a new element
      * @return a new sequential {@code LongStream}
      */
+    @SideEffectFree
     public static LongStream iterate(final long seed, final LongUnaryOperator f) {
         Objects.requireNonNull(f);
         Spliterator.OfLong spliterator = new Spliterators.AbstractLongSpliterator(Long.MAX_VALUE,
@@ -998,6 +1003,7 @@ public interface LongStream extends BaseStream<Long, LongStream> {
      * @return a new sequential {@code LongStream}
      * @since 9
      */
+    @SideEffectFree
     public static LongStream iterate(long seed, LongPredicate hasNext, LongUnaryOperator next) {
         Objects.requireNonNull(next);
         Objects.requireNonNull(hasNext);
@@ -1050,6 +1056,7 @@ public interface LongStream extends BaseStream<Long, LongStream> {
      * @param s the {@code LongSupplier} for generated elements
      * @return a new infinite sequential unordered {@code LongStream}
      */
+    @SideEffectFree
     public static LongStream generate(LongSupplier s) {
         Objects.requireNonNull(s);
         return StreamSupport.longStream(
@@ -1073,6 +1080,7 @@ public interface LongStream extends BaseStream<Long, LongStream> {
      * @return a sequential {@code LongStream} for the range of {@code long}
      *         elements
      */
+    @SideEffectFree
     public static LongStream range(long startInclusive, final long endExclusive) {
         if (startInclusive >= endExclusive) {
             return empty();
@@ -1106,6 +1114,7 @@ public interface LongStream extends BaseStream<Long, LongStream> {
      * @return a sequential {@code LongStream} for the range of {@code long}
      *         elements
      */
+    @SideEffectFree
     public static LongStream rangeClosed(long startInclusive, final long endInclusive) {
         if (startInclusive > endInclusive) {
             return empty();
@@ -1156,6 +1165,7 @@ public interface LongStream extends BaseStream<Long, LongStream> {
      * @param b the second stream
      * @return the concatenation of the two input streams
      */
+    @SideEffectFree
     public static LongStream concat(LongStream a, LongStream b) {
         Objects.requireNonNull(a);
         Objects.requireNonNull(b);

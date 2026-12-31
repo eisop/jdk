@@ -952,6 +952,7 @@ public interface DoubleStream extends BaseStream<Double, DoubleStream> {
      *
      * @return a stream builder
      */
+    @SideEffectFree
     public static Builder builder() {
         return new Streams.DoubleStreamBuilderImpl();
     }
@@ -961,6 +962,7 @@ public interface DoubleStream extends BaseStream<Double, DoubleStream> {
      *
      * @return an empty sequential stream
      */
+    @SideEffectFree
     public static DoubleStream empty() {
         return StreamSupport.doubleStream(Spliterators.emptyDoubleSpliterator(), false);
     }
@@ -971,6 +973,7 @@ public interface DoubleStream extends BaseStream<Double, DoubleStream> {
      * @param t the single element
      * @return a singleton sequential stream
      */
+    @SideEffectFree
     public static DoubleStream of(double t) {
         return StreamSupport.doubleStream(new Streams.DoubleStreamBuilderImpl(t), false);
     }
@@ -981,6 +984,7 @@ public interface DoubleStream extends BaseStream<Double, DoubleStream> {
      * @param values the elements of the new stream
      * @return the new stream
      */
+    @SideEffectFree
     public static DoubleStream of(double... values) {
         return Arrays.stream(values);
     }
@@ -1007,6 +1011,7 @@ public interface DoubleStream extends BaseStream<Double, DoubleStream> {
      *          a new element
      * @return a new sequential {@code DoubleStream}
      */
+    @SideEffectFree
     public static DoubleStream iterate(final double seed, final DoubleUnaryOperator f) {
         Objects.requireNonNull(f);
         Spliterator.OfDouble spliterator = new Spliterators.AbstractDoubleSpliterator(Long.MAX_VALUE,
@@ -1068,6 +1073,7 @@ public interface DoubleStream extends BaseStream<Double, DoubleStream> {
      * @return a new sequential {@code DoubleStream}
      * @since 9
      */
+    @SideEffectFree
     public static DoubleStream iterate(double seed, DoublePredicate hasNext, DoubleUnaryOperator next) {
         Objects.requireNonNull(next);
         Objects.requireNonNull(hasNext);
@@ -1120,6 +1126,7 @@ public interface DoubleStream extends BaseStream<Double, DoubleStream> {
      * @param s the {@code DoubleSupplier} for generated elements
      * @return a new infinite sequential unordered {@code DoubleStream}
      */
+    @SideEffectFree
     public static DoubleStream generate(DoubleSupplier s) {
         Objects.requireNonNull(s);
         return StreamSupport.doubleStream(
@@ -1159,6 +1166,7 @@ public interface DoubleStream extends BaseStream<Double, DoubleStream> {
      * @param b the second stream
      * @return the concatenation of the two input streams
      */
+    @SideEffectFree
     public static DoubleStream concat(DoubleStream a, DoubleStream b) {
         Objects.requireNonNull(a);
         Objects.requireNonNull(b);

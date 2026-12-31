@@ -27,6 +27,7 @@ package java.lang.reflect;
 
 import org.checkerframework.checker.interning.qual.UsesObjectEquals;
 import org.checkerframework.checker.signedness.qual.SignedPositive;
+import org.checkerframework.dataflow.qual.Pure;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.util.StringJoiner;
@@ -63,6 +64,7 @@ public @UsesObjectEquals class Modifier {
      * @return {@code true} if {@code mod} includes the
      * {@code public} modifier; {@code false} otherwise.
      */
+    @Pure
     public static boolean isPublic(int mod) {
         return (mod & PUBLIC) != 0;
     }
@@ -75,6 +77,7 @@ public @UsesObjectEquals class Modifier {
      * @return {@code true} if {@code mod} includes the
      * {@code private} modifier; {@code false} otherwise.
      */
+    @Pure
     public static boolean isPrivate(int mod) {
         return (mod & PRIVATE) != 0;
     }
@@ -87,6 +90,7 @@ public @UsesObjectEquals class Modifier {
      * @return {@code true} if {@code mod} includes the
      * {@code protected} modifier; {@code false} otherwise.
      */
+    @Pure
     public static boolean isProtected(int mod) {
         return (mod & PROTECTED) != 0;
     }
@@ -99,6 +103,7 @@ public @UsesObjectEquals class Modifier {
      * @return {@code true} if {@code mod} includes the
      * {@code static} modifier; {@code false} otherwise.
      */
+    @Pure
     public static boolean isStatic(int mod) {
         return (mod & STATIC) != 0;
     }
@@ -111,6 +116,7 @@ public @UsesObjectEquals class Modifier {
      * @return {@code true} if {@code mod} includes the
      * {@code final} modifier; {@code false} otherwise.
      */
+    @Pure
     public static boolean isFinal(int mod) {
         return (mod & FINAL) != 0;
     }
@@ -123,6 +129,7 @@ public @UsesObjectEquals class Modifier {
      * @return {@code true} if {@code mod} includes the
      * {@code synchronized} modifier; {@code false} otherwise.
      */
+    @Pure
     public static boolean isSynchronized(int mod) {
         return (mod & SYNCHRONIZED) != 0;
     }
@@ -135,6 +142,7 @@ public @UsesObjectEquals class Modifier {
      * @return {@code true} if {@code mod} includes the
      * {@code volatile} modifier; {@code false} otherwise.
      */
+    @Pure
     public static boolean isVolatile(int mod) {
         return (mod & VOLATILE) != 0;
     }
@@ -147,6 +155,7 @@ public @UsesObjectEquals class Modifier {
      * @return {@code true} if {@code mod} includes the
      * {@code transient} modifier; {@code false} otherwise.
      */
+    @Pure
     public static boolean isTransient(int mod) {
         return (mod & TRANSIENT) != 0;
     }
@@ -159,6 +168,7 @@ public @UsesObjectEquals class Modifier {
      * @return {@code true} if {@code mod} includes the
      * {@code native} modifier; {@code false} otherwise.
      */
+    @Pure
     public static boolean isNative(int mod) {
         return (mod & NATIVE) != 0;
     }
@@ -171,6 +181,7 @@ public @UsesObjectEquals class Modifier {
      * @return {@code true} if {@code mod} includes the
      * {@code interface} modifier; {@code false} otherwise.
      */
+    @Pure
     public static boolean isInterface(int mod) {
         return (mod & INTERFACE) != 0;
     }
@@ -183,6 +194,7 @@ public @UsesObjectEquals class Modifier {
      * @return {@code true} if {@code mod} includes the
      * {@code abstract} modifier; {@code false} otherwise.
      */
+    @Pure
     public static boolean isAbstract(int mod) {
         return (mod & ABSTRACT) != 0;
     }
@@ -195,6 +207,7 @@ public @UsesObjectEquals class Modifier {
      * @return {@code true} if {@code mod} includes the
      * {@code strictfp} modifier; {@code false} otherwise.
      */
+    @Pure
     public static boolean isStrict(int mod) {
         return (mod & STRICT) != 0;
     }

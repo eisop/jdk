@@ -185,6 +185,7 @@ public final class Duration
      * @return a {@code Duration}, not null
      * @throws ArithmeticException if the input days exceeds the capacity of {@code Duration}
      */
+    @SideEffectFree
     public static Duration ofDays(long days) {
         return create(Math.multiplyExact(days, SECONDS_PER_DAY), 0);
     }
@@ -200,6 +201,7 @@ public final class Duration
      * @return a {@code Duration}, not null
      * @throws ArithmeticException if the input hours exceeds the capacity of {@code Duration}
      */
+    @SideEffectFree
     public static Duration ofHours(long hours) {
         return create(Math.multiplyExact(hours, SECONDS_PER_HOUR), 0);
     }
@@ -215,6 +217,7 @@ public final class Duration
      * @return a {@code Duration}, not null
      * @throws ArithmeticException if the input minutes exceeds the capacity of {@code Duration}
      */
+    @SideEffectFree
     public static Duration ofMinutes(long minutes) {
         return create(Math.multiplyExact(minutes, SECONDS_PER_MINUTE), 0);
     }
@@ -228,6 +231,7 @@ public final class Duration
      * @param seconds  the number of seconds, positive or negative
      * @return a {@code Duration}, not null
      */
+    @SideEffectFree
     public static Duration ofSeconds(long seconds) {
         return create(seconds, 0);
     }
@@ -251,6 +255,7 @@ public final class Duration
      * @return a {@code Duration}, not null
      * @throws ArithmeticException if the adjustment causes the seconds to exceed the capacity of {@code Duration}
      */
+    @SideEffectFree
     public static Duration ofSeconds(long seconds, long nanoAdjustment) {
         long secs = Math.addExact(seconds, Math.floorDiv(nanoAdjustment, NANOS_PER_SECOND));
         int nos = (int) Math.floorMod(nanoAdjustment, NANOS_PER_SECOND);
@@ -266,6 +271,7 @@ public final class Duration
      * @param millis  the number of milliseconds, positive or negative
      * @return a {@code Duration}, not null
      */
+    @SideEffectFree
     public static Duration ofMillis(long millis) {
         long secs = millis / 1000;
         int mos = (int) (millis % 1000);
@@ -285,6 +291,7 @@ public final class Duration
      * @param nanos  the number of nanoseconds, positive or negative
      * @return a {@code Duration}, not null
      */
+    @SideEffectFree
     public static Duration ofNanos(long nanos) {
         long secs = nanos / NANOS_PER_SECOND;
         int nos = (int) (nanos % NANOS_PER_SECOND);
@@ -314,6 +321,7 @@ public final class Duration
      * @throws DateTimeException if the period unit has an estimated duration
      * @throws ArithmeticException if a numeric overflow occurs
      */
+    @SideEffectFree
     public static Duration of(long amount, TemporalUnit unit) {
         return ZERO.plus(amount, unit);
     }

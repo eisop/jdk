@@ -770,6 +770,7 @@ public final @UsesObjectEquals class StrictMath {
      * @see Math#addExact(int,int)
      * @since 1.8
      */
+    @Pure
     public static int addExact(int x, int y) {
         return Math.addExact(x, y);
     }
@@ -785,6 +786,7 @@ public final @UsesObjectEquals class StrictMath {
      * @see Math#addExact(long,long)
      * @since 1.8
      */
+    @Pure
     public static long addExact(long x, long y) {
         return Math.addExact(x, y);
     }
@@ -800,6 +802,7 @@ public final @UsesObjectEquals class StrictMath {
      * @see Math#subtractExact(int,int)
      * @since 1.8
      */
+    @Pure
     public static int subtractExact(int x, int y) {
         return Math.subtractExact(x, y);
     }
@@ -815,6 +818,7 @@ public final @UsesObjectEquals class StrictMath {
      * @see Math#subtractExact(long,long)
      * @since 1.8
      */
+    @Pure
     public static long subtractExact(long x, long y) {
         return Math.subtractExact(x, y);
     }
@@ -830,6 +834,7 @@ public final @UsesObjectEquals class StrictMath {
      * @see Math#multiplyExact(int,int)
      * @since 1.8
      */
+    @Pure
     public static int multiplyExact(int x, int y) {
         return Math.multiplyExact(x, y);
     }
@@ -845,6 +850,7 @@ public final @UsesObjectEquals class StrictMath {
      * @see Math#multiplyExact(long,int)
      * @since 9
      */
+    @Pure
     public static long multiplyExact(long x, int y) {
         return Math.multiplyExact(x, y);
     }
@@ -860,6 +866,7 @@ public final @UsesObjectEquals class StrictMath {
      * @see Math#multiplyExact(long,long)
      * @since 1.8
      */
+    @Pure
     public static long multiplyExact(long x, long y) {
         return Math.multiplyExact(x, y);
     }
@@ -970,6 +977,7 @@ public final @UsesObjectEquals class StrictMath {
      * @see Math#toIntExact(long)
      * @since 1.8
      */
+    @Pure
     public static int toIntExact(long value) {
         return Math.toIntExact(value);
     }
@@ -983,6 +991,7 @@ public final @UsesObjectEquals class StrictMath {
      * @see Math#multiplyFull(int,int)
      * @since 9
      */
+    @Pure
     public static long multiplyFull(int x, int y) {
         return Math.multiplyFull(x, y);
     }
@@ -997,6 +1006,7 @@ public final @UsesObjectEquals class StrictMath {
      * @see Math#multiplyHigh(long,long)
      * @since 9
      */
+    @Pure
     public static long multiplyHigh(long x, long y) {
         return Math.multiplyHigh(x, y);
     }
@@ -1021,6 +1031,7 @@ public final @UsesObjectEquals class StrictMath {
      * @see Math#floor(double)
      * @since 1.8
      */
+    @Pure
     public static int floorDiv(int x, int y) {
         return Math.floorDiv(x, y);
     }
@@ -1045,6 +1056,7 @@ public final @UsesObjectEquals class StrictMath {
      * @see Math#floor(double)
      * @since 9
      */
+    @Pure
     public static long floorDiv(long x, int y) {
         return Math.floorDiv(x, y);
     }
@@ -1069,6 +1081,7 @@ public final @UsesObjectEquals class StrictMath {
      * @see Math#floor(double)
      * @since 1.8
      */
+    @Pure
     public static long floorDiv(long x, long y) {
         return Math.floorDiv(x, y);
     }
@@ -1096,6 +1109,7 @@ public final @UsesObjectEquals class StrictMath {
      * @see StrictMath#floorDiv(int, int)
      * @since 1.8
      */
+    @Pure
     public static int floorMod(int x, int y) {
         return Math.floorMod(x , y);
     }
@@ -1124,6 +1138,7 @@ public final @UsesObjectEquals class StrictMath {
      * @see StrictMath#floorDiv(long, int)
      * @since 9
      */
+    @Pure
     public static int floorMod(long x, int y) {
         return Math.floorMod(x , y);
     }
@@ -1151,6 +1166,7 @@ public final @UsesObjectEquals class StrictMath {
      * @see StrictMath#floorDiv(long, long)
      * @since 1.8
      */
+    @Pure
     public static long floorMod(long x, long y) {
         return Math.floorMod(x, y);
     }
