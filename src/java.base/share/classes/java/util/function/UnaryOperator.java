@@ -24,6 +24,7 @@
  */
 package java.util.function;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 /**
@@ -49,6 +50,7 @@ public interface UnaryOperator<T> extends Function<T, T> {
      * @param <T> the type of the input and output of the operator
      * @return a unary operator that always returns its input argument
      */
+    @SideEffectFree
     static <T> UnaryOperator<T> identity() {
         return t -> t;
     }

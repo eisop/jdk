@@ -150,6 +150,7 @@ public final class Spliterators {
      * @throws NullPointerException if the given array is {@code null}
      * @see Arrays#spliterator(Object[])
      */
+    @SideEffectFree
     public static <T> Spliterator<@PolyNull T> spliterator(@PolyNull Object[] array,
                                                  int additionalCharacteristics) {
         return new ArraySpliterator<>(Objects.requireNonNull(array),
@@ -185,6 +186,7 @@ public final class Spliterators {
      *         {@code toIndex} is greater than the array size
      * @see Arrays#spliterator(Object[], int, int)
      */
+    @SideEffectFree
     public static <T> Spliterator<@PolyNull T> spliterator(@PolyNull Object[] array, int fromIndex, int toIndex,
                                                  int additionalCharacteristics) {
         checkFromToBounds(Objects.requireNonNull(array).length, fromIndex, toIndex);
@@ -214,6 +216,7 @@ public final class Spliterators {
      * @throws NullPointerException if the given array is {@code null}
      * @see Arrays#spliterator(int[])
      */
+    @SideEffectFree
     public static Spliterator.OfInt spliterator(int[] array,
                                                 int additionalCharacteristics) {
         return new IntArraySpliterator(Objects.requireNonNull(array), additionalCharacteristics);
@@ -247,6 +250,7 @@ public final class Spliterators {
      *         {@code toIndex} is greater than the array size
      * @see Arrays#spliterator(int[], int, int)
      */
+    @SideEffectFree
     public static Spliterator.OfInt spliterator(int[] array, int fromIndex, int toIndex,
                                                 int additionalCharacteristics) {
         checkFromToBounds(Objects.requireNonNull(array).length, fromIndex, toIndex);
@@ -276,6 +280,7 @@ public final class Spliterators {
      * @throws NullPointerException if the given array is {@code null}
      * @see Arrays#spliterator(long[])
      */
+    @SideEffectFree
     public static Spliterator.OfLong spliterator(long[] array,
                                                  int additionalCharacteristics) {
         return new LongArraySpliterator(Objects.requireNonNull(array), additionalCharacteristics);
@@ -313,6 +318,7 @@ public final class Spliterators {
      *         {@code toIndex} is greater than the array size
      * @see Arrays#spliterator(long[], int, int)
      */
+    @SideEffectFree
     public static Spliterator.OfLong spliterator(long[] array, int fromIndex, int toIndex,
                                                  int additionalCharacteristics) {
         checkFromToBounds(Objects.requireNonNull(array).length, fromIndex, toIndex);
@@ -342,6 +348,7 @@ public final class Spliterators {
      * @throws NullPointerException if the given array is {@code null}
      * @see Arrays#spliterator(double[])
      */
+    @SideEffectFree
     public static Spliterator.OfDouble spliterator(double[] array,
                                                    int additionalCharacteristics) {
         return new DoubleArraySpliterator(Objects.requireNonNull(array), additionalCharacteristics);
@@ -379,6 +386,7 @@ public final class Spliterators {
      *         {@code toIndex} is greater than the array size
      * @see Arrays#spliterator(double[], int, int)
      */
+    @SideEffectFree
     public static Spliterator.OfDouble spliterator(double[] array, int fromIndex, int toIndex,
                                                    int additionalCharacteristics) {
         checkFromToBounds(Objects.requireNonNull(array).length, fromIndex, toIndex);

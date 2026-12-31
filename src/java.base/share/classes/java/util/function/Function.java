@@ -24,6 +24,7 @@
  */
 package java.util.function;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 import org.checkerframework.framework.qual.Covariant;
 
@@ -99,6 +100,7 @@ public interface Function<T, R> {
      * @param <T> the type of the input and output objects to the function
      * @return a function that always returns its input argument
      */
+    @SideEffectFree
     static <T> Function<T, T> identity() {
         return t -> t;
     }
