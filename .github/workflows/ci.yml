@@ -14,8 +14,7 @@ concurrency:
 jobs:
   build_jdk:
     name: Build the JDK
-    # The build uses the default GCC of the runner, and is known to work with GCC 13.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     env:
