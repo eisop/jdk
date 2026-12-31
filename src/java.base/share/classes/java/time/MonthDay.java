@@ -222,6 +222,7 @@ public final class MonthDay
      * @throws DateTimeException if the value of any field is out of range,
      *  or if the day-of-month is invalid for the month
      */
+    @SideEffectFree
     public static MonthDay of(Month month, int dayOfMonth) {
         Objects.requireNonNull(month, "month");
         DAY_OF_MONTH.checkValidValue(dayOfMonth);
@@ -248,6 +249,7 @@ public final class MonthDay
      * @throws DateTimeException if the value of any field is out of range,
      *  or if the day-of-month is invalid for the month
      */
+    @SideEffectFree
     public static MonthDay of(int month, int dayOfMonth) {
         return of(Month.of(month), dayOfMonth);
     }

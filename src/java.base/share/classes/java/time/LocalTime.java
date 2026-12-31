@@ -300,6 +300,7 @@ public final class LocalTime
      * @return the local time, not null
      * @throws DateTimeException if the value of any field is out of range
      */
+    @SideEffectFree
     public static LocalTime of(int hour, int minute) {
         HOUR_OF_DAY.checkValidValue(hour);
         if (minute == 0) {
@@ -321,6 +322,7 @@ public final class LocalTime
      * @return the local time, not null
      * @throws DateTimeException if the value of any field is out of range
      */
+    @SideEffectFree
     public static LocalTime of(int hour, int minute, int second) {
         HOUR_OF_DAY.checkValidValue(hour);
         if ((minute | second) == 0) {
@@ -343,6 +345,7 @@ public final class LocalTime
      * @return the local time, not null
      * @throws DateTimeException if the value of any field is out of range
      */
+    @SideEffectFree
     public static LocalTime of(int hour, int minute, int second, int nanoOfSecond) {
         HOUR_OF_DAY.checkValidValue(hour);
         MINUTE_OF_HOUR.checkValidValue(minute);
@@ -384,6 +387,7 @@ public final class LocalTime
      * @return the local time, not null
      * @throws DateTimeException if the second-of-day value is invalid
      */
+    @SideEffectFree
     public static LocalTime ofSecondOfDay(long secondOfDay) {
         SECOND_OF_DAY.checkValidValue(secondOfDay);
         int hours = (int) (secondOfDay / SECONDS_PER_HOUR);
@@ -402,6 +406,7 @@ public final class LocalTime
      * @return the local time, not null
      * @throws DateTimeException if the nanos of day value is invalid
      */
+    @SideEffectFree
     public static LocalTime ofNanoOfDay(long nanoOfDay) {
         NANO_OF_DAY.checkValidValue(nanoOfDay);
         int hours = (int) (nanoOfDay / NANOS_PER_HOUR);

@@ -217,6 +217,7 @@ public final class OffsetTime
      * @param offset  the zone offset, not null
      * @return the offset time, not null
      */
+    @SideEffectFree
     public static OffsetTime of(LocalTime time, ZoneOffset offset) {
         return new OffsetTime(time, offset);
     }
@@ -240,6 +241,7 @@ public final class OffsetTime
      * @return the offset time, not null
      * @throws DateTimeException if the value of any field is out of range
      */
+    @SideEffectFree
     public static OffsetTime of(int hour, int minute, int second, int nanoOfSecond, ZoneOffset offset) {
         return new OffsetTime(LocalTime.of(hour, minute, second, nanoOfSecond), offset);
     }

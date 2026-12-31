@@ -61,6 +61,8 @@
  */
 package java.time;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+
 import static java.time.LocalTime.MINUTES_PER_HOUR;
 import static java.time.LocalTime.SECONDS_PER_HOUR;
 import static java.time.LocalTime.SECONDS_PER_MINUTE;
@@ -200,6 +202,7 @@ public final class ZoneOffset
      * @return the zone-offset, not null
      * @throws DateTimeException if the offset ID is invalid
      */
+    @SideEffectFree
     @SuppressWarnings("fallthrough")
     public static ZoneOffset of(String offsetId) {
         Objects.requireNonNull(offsetId, "offsetId");
@@ -281,6 +284,7 @@ public final class ZoneOffset
      * @return the zone-offset, not null
      * @throws DateTimeException if the offset is not in the required range
      */
+    @SideEffectFree
     public static ZoneOffset ofHours(int hours) {
         return ofHoursMinutesSeconds(hours, 0, 0);
     }
@@ -298,6 +302,7 @@ public final class ZoneOffset
      * @return the zone-offset, not null
      * @throws DateTimeException if the offset is not in the required range
      */
+    @SideEffectFree
     public static ZoneOffset ofHoursMinutes(int hours, int minutes) {
         return ofHoursMinutesSeconds(hours, minutes, 0);
     }
@@ -315,6 +320,7 @@ public final class ZoneOffset
      * @return the zone-offset, not null
      * @throws DateTimeException if the offset is not in the required range
      */
+    @SideEffectFree
     public static ZoneOffset ofHoursMinutesSeconds(int hours, int minutes, int seconds) {
         validate(hours, minutes, seconds);
         int totalSeconds = totalSeconds(hours, minutes, seconds);
@@ -412,6 +418,7 @@ public final class ZoneOffset
      * @return the ZoneOffset, not null
      * @throws DateTimeException if the offset is not in the required range
      */
+    @SideEffectFree
     public static ZoneOffset ofTotalSeconds(int totalSeconds) {
         if (totalSeconds < -MAX_SECONDS || totalSeconds > MAX_SECONDS) {
             throw new DateTimeException("Zone offset not in valid range: -18:00 to +18:00");

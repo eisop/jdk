@@ -217,6 +217,7 @@ public final class YearMonth
      * @return the year-month, not null
      * @throws DateTimeException if the year value is invalid
      */
+    @SideEffectFree
     public static YearMonth of(int year, Month month) {
         Objects.requireNonNull(month, "month");
         return of(year, month.getValue());
@@ -230,6 +231,7 @@ public final class YearMonth
      * @return the year-month, not null
      * @throws DateTimeException if either field value is invalid
      */
+    @SideEffectFree
     public static YearMonth of(int year, int month) {
         YEAR.checkValidValue(year);
         MONTH_OF_YEAR.checkValidValue(month);

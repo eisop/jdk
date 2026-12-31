@@ -252,6 +252,7 @@ public final class LocalDate
      * @throws DateTimeException if the value of any field is out of range,
      *  or if the day-of-month is invalid for the month-year
      */
+    @SideEffectFree
     public static LocalDate of(int year, Month month, int dayOfMonth) {
         YEAR.checkValidValue(year);
         Objects.requireNonNull(month, "month");
@@ -272,6 +273,7 @@ public final class LocalDate
      * @throws DateTimeException if the value of any field is out of range,
      *  or if the day-of-month is invalid for the month-year
      */
+    @SideEffectFree
     public static LocalDate of(int year, int month, int dayOfMonth) {
         YEAR.checkValidValue(year);
         MONTH_OF_YEAR.checkValidValue(month);
@@ -292,6 +294,7 @@ public final class LocalDate
      * @throws DateTimeException if the value of any field is out of range,
      *  or if the day-of-year is invalid for the year
      */
+    @SideEffectFree
     public static LocalDate ofYearDay(int year, int dayOfYear) {
         YEAR.checkValidValue(year);
         DAY_OF_YEAR.checkValidValue(dayOfYear);
@@ -345,6 +348,7 @@ public final class LocalDate
      * @return the local date, not null
      * @throws DateTimeException if the epoch day exceeds the supported date range
      */
+    @SideEffectFree
     public static LocalDate ofEpochDay(long epochDay) {
         EPOCH_DAY.checkValidValue(epochDay);
         long zeroDay = epochDay + DAYS_0000_TO_1970;

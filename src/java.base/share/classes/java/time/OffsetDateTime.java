@@ -165,6 +165,7 @@ public final class OffsetDateTime
      * @see #isBefore
      * @see #isEqual
      */
+    @SideEffectFree
     public static Comparator<OffsetDateTime> timeLineOrder() {
         return OffsetDateTime::compareInstant;
     }
@@ -266,6 +267,7 @@ public final class OffsetDateTime
      * @param offset  the zone offset, not null
      * @return the offset date-time, not null
      */
+    @SideEffectFree
     public static OffsetDateTime of(LocalDate date, LocalTime time, ZoneOffset offset) {
         LocalDateTime dt = LocalDateTime.of(date, time);
         return new OffsetDateTime(dt, offset);
@@ -280,6 +282,7 @@ public final class OffsetDateTime
      * @param offset  the zone offset, not null
      * @return the offset date-time, not null
      */
+    @SideEffectFree
     public static OffsetDateTime of(LocalDateTime dateTime, ZoneOffset offset) {
         return new OffsetDateTime(dateTime, offset);
     }
@@ -308,6 +311,7 @@ public final class OffsetDateTime
      * @throws DateTimeException if the value of any field is out of range, or
      *  if the day-of-month is invalid for the month-year
      */
+    @SideEffectFree
     public static OffsetDateTime of(
             int year, int month, int dayOfMonth,
             int hour, int minute, int second, int nanoOfSecond, ZoneOffset offset) {
