@@ -32,14 +32,11 @@ jobs:
           sudo apt-get install --only-upgrade apt
           sudo apt-get install libcups2-dev libasound2-dev libfontconfig1-dev \
               libx11-dev libxext-dev libxrender-dev libxrandr-dev libxtst-dev libxt-dev
-      - name: Install jtreg
-        run: |
-          wget https://builds.shipilev.net/jtreg/jtreg-7.5%2B1.zip -O /tmp/jtreg.zip
-          unzip /tmp/jtreg.zip -d /tmp/
       - name: Configure the JDK
-        run: bash ./configure --with-jtreg=/tmp/jtreg --disable-warnings-as-errors
-      - name: Build the JDK
-        run: make jdk
+        run: bash ./configure --disable-warnings-as-errors
+      - name: Compile the Java code of the JDK
+        # The type annotations are only in Java code, so do not build HotSpot and the native libraries.
+        run: make java
 
   CF:
     name: ${{ matrix.script }} on JDK ${{ matrix.java_version }}
