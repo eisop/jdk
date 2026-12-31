@@ -277,6 +277,7 @@ public final class Instant
      *
      * @return the current instant using the system clock, not null
      */
+    @SideEffectFree
     public static Instant now() {
         return Clock.currentInstant();
     }
