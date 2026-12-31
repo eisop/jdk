@@ -28,6 +28,7 @@ package java.lang;
 import org.checkerframework.checker.interning.qual.UsesObjectEquals;
 import org.checkerframework.common.value.qual.StaticallyExecutable;
 import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.util.Random;
@@ -755,6 +756,7 @@ public final @UsesObjectEquals class StrictMath {
      * to {@code 0.0} and less than {@code 1.0}.
      * @see Random#nextDouble()
      */
+    @SideEffectFree
     public static double random() {
         return RandomNumberGeneratorHolder.randomNumberGenerator.nextDouble();
     }
