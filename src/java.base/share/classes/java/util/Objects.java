@@ -388,6 +388,7 @@ public final @UsesObjectEquals class Objects {
      * @throws IndexOutOfBoundsException if the {@code index} is out of bounds
      * @since 9
      */
+    @Pure
     @ForceInline
     public static
     int checkIndex(int index, int length) {
@@ -415,6 +416,7 @@ public final @UsesObjectEquals class Objects {
      * @throws IndexOutOfBoundsException if the sub-range is out of bounds
      * @since 9
      */
+    @Pure
     public static
     int checkFromToIndex(int fromIndex, int toIndex, int length) {
         return Preconditions.checkFromToIndex(fromIndex, toIndex, length, null);
@@ -441,6 +443,7 @@ public final @UsesObjectEquals class Objects {
      * @throws IndexOutOfBoundsException if the sub-range is out of bounds
      * @since 9
      */
+    @Pure
     public static
     int checkFromIndexSize(int fromIndex, int size, int length) {
         return Preconditions.checkFromIndexSize(fromIndex, size, length, null);

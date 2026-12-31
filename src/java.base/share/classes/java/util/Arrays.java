@@ -1601,6 +1601,7 @@ public class Arrays {
      *         that this guarantees that the return value will be &gt;= 0 if
      *         and only if the key is found.
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(long[] a, long key) {
         return binarySearch0(a, 0, a.length, key);
     }
@@ -1637,6 +1638,7 @@ public class Arrays {
      *         if {@code fromIndex < 0 or toIndex > a.length}
      * @since 1.6
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(long[] a, @IndexOrHigh({"#1"}) int fromIndex, @IndexOrHigh({"#1"}) int toIndex,
                                    long key) {
         rangeCheck(a.length, fromIndex, toIndex);
@@ -1682,6 +1684,7 @@ public class Arrays {
      *         that this guarantees that the return value will be &gt;= 0 if
      *         and only if the key is found.
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(int[] a, int key) {
         return binarySearch0(a, 0, a.length, key);
     }
@@ -1718,6 +1721,7 @@ public class Arrays {
      *         if {@code fromIndex < 0 or toIndex > a.length}
      * @since 1.6
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(int[] a, @IndexOrHigh({"#1"}) int fromIndex, @IndexOrHigh({"#1"}) int toIndex,
                                    int key) {
         rangeCheck(a.length, fromIndex, toIndex);
@@ -1763,6 +1767,7 @@ public class Arrays {
      *         that this guarantees that the return value will be &gt;= 0 if
      *         and only if the key is found.
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(short[] a, short key) {
         return binarySearch0(a, 0, a.length, key);
     }
@@ -1799,6 +1804,7 @@ public class Arrays {
      *         if {@code fromIndex < 0 or toIndex > a.length}
      * @since 1.6
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(short[] a, @IndexOrHigh({"#1"}) int fromIndex, @IndexOrHigh({"#1"}) int toIndex,
                                    short key) {
         rangeCheck(a.length, fromIndex, toIndex);
@@ -1844,6 +1850,7 @@ public class Arrays {
      *         that this guarantees that the return value will be &gt;= 0 if
      *         and only if the key is found.
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(char[] a, char key) {
         return binarySearch0(a, 0, a.length, key);
     }
@@ -1880,6 +1887,7 @@ public class Arrays {
      *         if {@code fromIndex < 0 or toIndex > a.length}
      * @since 1.6
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(char[] a, @IndexOrHigh({"#1"}) int fromIndex, @IndexOrHigh({"#1"}) int toIndex,
                                    char key) {
         rangeCheck(a.length, fromIndex, toIndex);
@@ -1925,6 +1933,7 @@ public class Arrays {
      *         that this guarantees that the return value will be &gt;= 0 if
      *         and only if the key is found.
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(byte[] a, byte key) {
         return binarySearch0(a, 0, a.length, key);
     }
@@ -1961,6 +1970,7 @@ public class Arrays {
      *         if {@code fromIndex < 0 or toIndex > a.length}
      * @since 1.6
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(byte[] a, @IndexOrHigh({"#1"}) int fromIndex, @IndexOrHigh({"#1"}) int toIndex,
                                    byte key) {
         rangeCheck(a.length, fromIndex, toIndex);
@@ -2007,6 +2017,7 @@ public class Arrays {
      *         that this guarantees that the return value will be &gt;= 0 if
      *         and only if the key is found.
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(double[] a, double key) {
         return binarySearch0(a, 0, a.length, key);
     }
@@ -2044,6 +2055,7 @@ public class Arrays {
      *         if {@code fromIndex < 0 or toIndex > a.length}
      * @since 1.6
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(double[] a, @IndexOrHigh({"#1"}) int fromIndex, @IndexOrHigh({"#1"}) int toIndex,
                                    double key) {
         rangeCheck(a.length, fromIndex, toIndex);
@@ -2098,6 +2110,7 @@ public class Arrays {
      *         that this guarantees that the return value will be &gt;= 0 if
      *         and only if the key is found.
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(float[] a, float key) {
         return binarySearch0(a, 0, a.length, key);
     }
@@ -2135,6 +2148,7 @@ public class Arrays {
      *         if {@code fromIndex < 0 or toIndex > a.length}
      * @since 1.6
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(float[] a, @IndexOrHigh({"#1"}) int fromIndex, @IndexOrHigh({"#1"}) int toIndex,
                                    float key) {
         rangeCheck(a.length, fromIndex, toIndex);
@@ -2197,6 +2211,7 @@ public class Arrays {
      * @throws ClassCastException if the search key is not comparable to the
      *         elements of the array.
      */
+    @Pure
     @CFComment("nullness: array components and key need to be non-null.")
     public static @SearchIndexFor({"#1"}) int binarySearch(@PolyInterned Object[] a, @PolyInterned Object key) {
         return binarySearch0(a, 0, a.length, key);
@@ -2242,6 +2257,7 @@ public class Arrays {
      *         if {@code fromIndex < 0 or toIndex > a.length}
      * @since 1.6
      */
+    @Pure
     @CFComment("nullness: array components and key need to be non-null.")
     public static @SearchIndexFor({"#1"}) int binarySearch(@PolyInterned Object[] a, @IndexOrHigh({"#1"}) int fromIndex, @IndexOrHigh({"#1"}) int toIndex,
                                    @PolyInterned Object key) {

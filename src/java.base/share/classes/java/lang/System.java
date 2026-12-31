@@ -1124,6 +1124,7 @@ public final @UsesObjectEquals class System {
      * @see    #getenv()
      * @see    ProcessBuilder#environment()
      */
+    @Pure
     public static @Nullable String getenv(String name) {
         @SuppressWarnings("removal")
         SecurityManager sm = getSecurityManager();
@@ -1174,6 +1175,7 @@ public final @UsesObjectEquals class System {
      * @see    ProcessBuilder#environment()
      * @since  1.5
      */
+    @Pure
     public static java.util.Map<String,String> getenv() {
         @SuppressWarnings("removal")
         SecurityManager sm = getSecurityManager();

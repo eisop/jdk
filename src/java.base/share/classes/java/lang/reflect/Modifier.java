@@ -28,6 +28,7 @@ package java.lang.reflect;
 import org.checkerframework.checker.interning.qual.UsesObjectEquals;
 import org.checkerframework.checker.signedness.qual.SignedPositive;
 import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.util.StringJoiner;
@@ -243,6 +244,7 @@ public @UsesObjectEquals class Modifier {
      * @return  a string representation of the set of modifiers
      * represented by {@code mod}
      */
+    @SideEffectFree
     public static String toString(int mod) {
         StringJoiner sj = new StringJoiner(" ");
 
@@ -431,6 +433,7 @@ public @UsesObjectEquals class Modifier {
      * @jls 8.1.1 Class Modifiers
      * @since 1.7
      */
+    @Pure
     public static int classModifiers() {
         return CLASS_MODIFIERS;
     }
@@ -444,6 +447,7 @@ public @UsesObjectEquals class Modifier {
      * @jls 9.1.1 Interface Modifiers
      * @since 1.7
      */
+    @Pure
     public static int interfaceModifiers() {
         return INTERFACE_MODIFIERS;
     }
@@ -457,6 +461,7 @@ public @UsesObjectEquals class Modifier {
      * @jls 8.8.3 Constructor Modifiers
      * @since 1.7
      */
+    @Pure
     public static int constructorModifiers() {
         return CONSTRUCTOR_MODIFIERS;
     }
@@ -470,6 +475,7 @@ public @UsesObjectEquals class Modifier {
      * @jls 8.4.3 Method Modifiers
      * @since 1.7
      */
+    @Pure
     public static int methodModifiers() {
         return METHOD_MODIFIERS;
     }
@@ -483,6 +489,7 @@ public @UsesObjectEquals class Modifier {
      * @jls 8.3.1 Field Modifiers
      * @since 1.7
      */
+    @Pure
     public static int fieldModifiers() {
         return FIELD_MODIFIERS;
     }
@@ -496,6 +503,7 @@ public @UsesObjectEquals class Modifier {
      * @jls 8.4.1 Formal Parameters
      * @since 1.8
      */
+    @Pure
     public static int parameterModifiers() {
         return PARAMETER_MODIFIERS;
     }

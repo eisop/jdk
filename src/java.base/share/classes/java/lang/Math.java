@@ -1841,6 +1841,7 @@ public final @UsesObjectEquals class Math {
      *
      * @since 9
      */
+    @Pure
     @IntrinsicCandidate
     public static double fma(double a, double b, double c) {
         /*
@@ -1955,6 +1956,7 @@ public final @UsesObjectEquals class Math {
      *
      * @since 9
      */
+    @Pure
     @IntrinsicCandidate
     public static float fma(float a, float b, float c) {
         if (Float.isFinite(a) && Float.isFinite(b) && Float.isFinite(c)) {
@@ -2694,6 +2696,7 @@ public final @UsesObjectEquals class Math {
      * infinity.
      * @since 1.8
      */
+    @Pure
     public static double nextDown(double d) {
         if (Double.isNaN(d) || d == Double.NEGATIVE_INFINITY)
             return d;
@@ -2731,6 +2734,7 @@ public final @UsesObjectEquals class Math {
      * infinity.
      * @since 1.8
      */
+    @Pure
     public static float nextDown(float f) {
         if (Float.isNaN(f) || f == Float.NEGATIVE_INFINITY)
             return f;

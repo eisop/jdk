@@ -649,6 +649,7 @@ public interface Map<K, V> {
          * @throws NullPointerException if e is null or if either of its key or value is null
          * @since 17
          */
+        @SideEffectFree
         @SuppressWarnings("unchecked")
         public static <K extends Object, V extends Object> Map.Entry<K, V> copyOf(Map.Entry<? extends K, ? extends V> e) {
             Objects.requireNonNull(e);
