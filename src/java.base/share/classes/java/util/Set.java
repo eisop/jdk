@@ -768,7 +768,6 @@ public interface Set<E> extends Collection<E> {
      * @since 10
      */
     @SuppressWarnings("unchecked")
-    @SideEffectFree
     static <E extends Object> @PolyNonEmpty Set<E> copyOf(@PolyNonEmpty Collection<? extends E> coll) {
         if (coll instanceof ImmutableCollections.AbstractImmutableSet) {
             return (Set<E>)coll;

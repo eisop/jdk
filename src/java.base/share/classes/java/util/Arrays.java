@@ -3106,7 +3106,6 @@ public class Arrays {
      * @throws NullPointerException if the comparator is {@code null}
      * @since 9
      */
-    @Pure
     public static <T> boolean equals(T @Nullable [] a, T @Nullable [] a2, Comparator<? super T> cmp) {
         Objects.requireNonNull(cmp);
         if (a==a2)
@@ -3163,7 +3162,6 @@ public class Arrays {
      *         if either array or the comparator is {@code null}
      * @since 9
      */
-    @Pure
     public static <T> boolean equals(T[] a, @IndexOrHigh({"#1"}) int aFromIndex, @IndexOrHigh({"#1"}) int aToIndex,
                                      T[] b, @IndexOrHigh({"#4"}) int bFromIndex, @IndexOrHigh({"#4"}) int bToIndex,
                                      Comparator<? super T> cmp) {
@@ -7458,7 +7456,6 @@ public class Arrays {
      * @throws NullPointerException if the comparator is {@code null}
      * @since 9
      */
-    @Pure
     public static <T> int compare(T @Nullable [] a, T @Nullable [] b,
                                   Comparator<? super T> cmp) {
         Objects.requireNonNull(cmp);
@@ -7535,7 +7532,6 @@ public class Arrays {
      *         if either array or the comparator is {@code null}
      * @since 9
      */
-    @Pure
     public static <T> int compare(
             T[] a, int aFromIndex, int aToIndex,
             T[] b, int bFromIndex, int bToIndex,
@@ -8780,7 +8776,6 @@ public class Arrays {
      *         if either array or the comparator is {@code null}
      * @since 9
      */
-    @Pure
     public static <T> int mismatch(T[] a, T[] b, Comparator<? super T> cmp) {
         Objects.requireNonNull(cmp);
         int length = Math.min(a.length, b.length); // Check null array refs
@@ -8866,7 +8861,6 @@ public class Arrays {
      *         if either array or the comparator is {@code null}
      * @since 9
      */
-    @Pure
     public static <T> int mismatch(
             T[] a, int aFromIndex, int aToIndex,
             T[] b, int bFromIndex, int bToIndex,

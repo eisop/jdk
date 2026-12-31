@@ -1640,7 +1640,6 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
      * @param b the second stream
      * @return the concatenation of the two input streams
      */
-    @SideEffectFree
     public static <T> Stream<T> concat(Stream<? extends T> a, Stream<? extends T> b) {
         Objects.requireNonNull(a);
         Objects.requireNonNull(b);

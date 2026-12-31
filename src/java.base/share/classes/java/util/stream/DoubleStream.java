@@ -1166,7 +1166,6 @@ public interface DoubleStream extends BaseStream<Double, DoubleStream> {
      * @param b the second stream
      * @return the concatenation of the two input streams
      */
-    @SideEffectFree
     public static DoubleStream concat(DoubleStream a, DoubleStream b) {
         Objects.requireNonNull(a);
         Objects.requireNonNull(b);

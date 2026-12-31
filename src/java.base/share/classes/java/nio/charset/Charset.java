@@ -28,7 +28,6 @@ package java.nio.charset;
 import org.checkerframework.checker.nonempty.qual.EnsuresNonEmptyIf;
 import org.checkerframework.checker.nonempty.qual.NonEmpty;
 import org.checkerframework.dataflow.qual.Pure;
-import org.checkerframework.dataflow.qual.SideEffectFree;
 
 import jdk.internal.misc.VM;
 import sun.nio.cs.ThreadLocalCoders;
@@ -528,7 +527,6 @@ public abstract class Charset
      *          If no support for the named charset is available
      *          in this instance of the Java virtual machine
      */
-    @SideEffectFree
     public static Charset forName(String charsetName) {
         Charset cs = lookup(charsetName);
         if (cs != null)

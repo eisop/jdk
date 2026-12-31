@@ -321,7 +321,6 @@ public final class Duration
      * @throws DateTimeException if the period unit has an estimated duration
      * @throws ArithmeticException if a numeric overflow occurs
      */
-    @SideEffectFree
     public static Duration of(long amount, TemporalUnit unit) {
         return ZERO.plus(amount, unit);
     }

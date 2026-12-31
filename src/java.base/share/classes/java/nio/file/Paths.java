@@ -26,7 +26,6 @@
 package java.nio.file;
 
 import org.checkerframework.checker.interning.qual.UsesObjectEquals;
-import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.nio.file.spi.FileSystemProvider;
@@ -70,7 +69,6 @@ public final @UsesObjectEquals class Paths {
      * @see FileSystem#getPath
      * @see Path#of(String,String...)
      */
-    @SideEffectFree
     public static Path get(String first, String... more) {
         return Path.of(first, more);
     }
@@ -100,7 +98,6 @@ public final @UsesObjectEquals class Paths {
      *
      * @see Path#of(URI)
      */
-    @SideEffectFree
     public static Path get(URI uri) {
         return Path.of(uri);
     }

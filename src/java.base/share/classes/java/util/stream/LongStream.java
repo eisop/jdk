@@ -1165,7 +1165,6 @@ public interface LongStream extends BaseStream<Long, LongStream> {
      * @param b the second stream
      * @return the concatenation of the two input streams
      */
-    @SideEffectFree
     public static LongStream concat(LongStream a, LongStream b) {
         Objects.requireNonNull(a);
         Objects.requireNonNull(b);

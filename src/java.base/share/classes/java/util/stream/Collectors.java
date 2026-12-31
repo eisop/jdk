@@ -475,7 +475,6 @@ public final class Collectors {
      * @return a collector which applies the mapping function to the input
      * elements and provides the mapped results to the downstream collector
      */
-    @SideEffectFree
     public static <T, U, A, R>
     Collector<T, ?, R> mapping(Function<? super T, ? extends U> mapper,
                                Collector<? super U, A, R> downstream) {
@@ -521,7 +520,6 @@ public final class Collectors {
      * elements and provides the flat mapped results to the downstream collector
      * @since 9
      */
-    @SideEffectFree
     public static <T, U, A, R>
     Collector<T, ?, R> flatMapping(Function<? super T, ? extends Stream<? extends U>> mapper,
                                    Collector<? super U, A, R> downstream) {
@@ -572,7 +570,6 @@ public final class Collectors {
      * and provides matching elements to the downstream collector
      * @since 9
      */
-    @SideEffectFree
     public static <T, A, R>
     Collector<T, ?, R> filtering(Predicate<? super T> predicate,
                                  Collector<? super T, A, R> downstream) {
@@ -606,7 +603,6 @@ public final class Collectors {
      * @return a collector which performs the action of the downstream collector,
      * followed by an additional finishing step
      */
-    @SideEffectFree
     public static<T,A,R,RR> Collector<T,A,RR> collectingAndThen(Collector<T,A,R> downstream,
                                                                 Function<R,RR> finisher) {
         Set<Collector.Characteristics> characteristics = downstream.characteristics();
@@ -1103,7 +1099,6 @@ public final class Collectors {
      * @see #groupingBy(Function, Supplier, Collector)
      * @see #groupingByConcurrent(Function, Collector)
      */
-    @SideEffectFree
     public static <T, K, A, D>
     Collector<T, ?, Map<K, D>> groupingBy(Function<? super T, ? extends K> classifier,
                                           Collector<? super T, A, D> downstream) {
@@ -1157,7 +1152,6 @@ public final class Collectors {
      * @see #groupingBy(Function)
      * @see #groupingByConcurrent(Function, Supplier, Collector)
      */
-    @SideEffectFree
     public static <T, K, D, A, M extends Map<K, D>>
     Collector<T, ?, M> groupingBy(Function<? super T, ? extends K> classifier,
                                   Supplier<M> mapFactory,
@@ -1269,7 +1263,6 @@ public final class Collectors {
      * @see #groupingByConcurrent(Function)
      * @see #groupingByConcurrent(Function, Supplier, Collector)
      */
-    @SideEffectFree
     public static <T, K extends Object, A, D extends Object>
     Collector<T, ?, ConcurrentMap<K, D>> groupingByConcurrent(Function<? super T, ? extends K> classifier,
                                                               Collector<? super T, A, D> downstream) {
@@ -1318,7 +1311,6 @@ public final class Collectors {
      * @see #groupingByConcurrent(Function, Collector)
      * @see #groupingBy(Function, Supplier, Collector)
      */
-    @SideEffectFree
     public static <T, K extends Object, A, D extends Object, M extends ConcurrentMap<K, D>>
     Collector<T, ?, M> groupingByConcurrent(Function<? super T, ? extends K> classifier,
                                             Supplier<M> mapFactory,
@@ -1418,7 +1410,6 @@ public final class Collectors {
      *
      * @see #partitioningBy(Predicate)
      */
-    @SideEffectFree
     public static <T, D, A>
     Collector<T, ?, Map<Boolean, D>> partitioningBy(Predicate<? super T> predicate,
                                                     Collector<? super T, A, D> downstream) {
@@ -1973,7 +1964,6 @@ public final class Collectors {
      * @return a {@code Collector} which aggregates the results of two supplied collectors.
      * @since 12
      */
-    @SideEffectFree
     public static <T, R1, R2, R>
     Collector<T, ?, R> teeing(Collector<? super T, ?, R1> downstream1,
                               Collector<? super T, ?, R2> downstream2,

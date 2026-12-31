@@ -1161,7 +1161,6 @@ public interface IntStream extends BaseStream<Integer, IntStream> {
      * @param b the second stream
      * @return the concatenation of the two input streams
      */
-    @SideEffectFree
     public static IntStream concat(IntStream a, IntStream b) {
         Objects.requireNonNull(a);
         Objects.requireNonNull(b);
