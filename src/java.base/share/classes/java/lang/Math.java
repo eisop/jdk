@@ -907,6 +907,7 @@ public final @UsesObjectEquals class Math {
      * @throws ArithmeticException if the result overflows an int
      * @since 1.8
      */
+    @Pure
     @IntrinsicCandidate
     public static int addExact(int x, int y) {
         int r = x + y;
@@ -927,6 +928,7 @@ public final @UsesObjectEquals class Math {
      * @throws ArithmeticException if the result overflows a long
      * @since 1.8
      */
+    @Pure
     @IntrinsicCandidate
     public static long addExact(long x, long y) {
         long r = x + y;
@@ -947,6 +949,7 @@ public final @UsesObjectEquals class Math {
      * @throws ArithmeticException if the result overflows an int
      * @since 1.8
      */
+    @Pure
     @IntrinsicCandidate
     public static int subtractExact(int x, int y) {
         int r = x - y;
@@ -968,6 +971,7 @@ public final @UsesObjectEquals class Math {
      * @throws ArithmeticException if the result overflows a long
      * @since 1.8
      */
+    @Pure
     @IntrinsicCandidate
     public static long subtractExact(long x, long y) {
         long r = x - y;
@@ -989,6 +993,7 @@ public final @UsesObjectEquals class Math {
      * @throws ArithmeticException if the result overflows an int
      * @since 1.8
      */
+    @Pure
     @IntrinsicCandidate
     public static int multiplyExact(int x, int y) {
         long r = (long)x * (long)y;
@@ -1008,6 +1013,7 @@ public final @UsesObjectEquals class Math {
      * @throws ArithmeticException if the result overflows a long
      * @since 9
      */
+    @Pure
     public static long multiplyExact(long x, int y) {
         return multiplyExact(x, (long)y);
     }
@@ -1022,6 +1028,7 @@ public final @UsesObjectEquals class Math {
      * @throws ArithmeticException if the result overflows a long
      * @since 1.8
      */
+    @Pure
     @IntrinsicCandidate
     public static long multiplyExact(long x, long y) {
         long r = x * y;
@@ -1049,6 +1056,7 @@ public final @UsesObjectEquals class Math {
      * @throws ArithmeticException if the result overflows an int
      * @since 1.8
      */
+    @Pure
     @IntrinsicCandidate
     public static int incrementExact(int a) {
         if (a == Integer.MAX_VALUE) {
@@ -1068,6 +1076,7 @@ public final @UsesObjectEquals class Math {
      * @throws ArithmeticException if the result overflows a long
      * @since 1.8
      */
+    @Pure
     @IntrinsicCandidate
     public static long incrementExact(long a) {
         if (a == Long.MAX_VALUE) {
@@ -1087,6 +1096,7 @@ public final @UsesObjectEquals class Math {
      * @throws ArithmeticException if the result overflows an int
      * @since 1.8
      */
+    @Pure
     @IntrinsicCandidate
     public static int decrementExact(int a) {
         if (a == Integer.MIN_VALUE) {
@@ -1106,6 +1116,7 @@ public final @UsesObjectEquals class Math {
      * @throws ArithmeticException if the result overflows a long
      * @since 1.8
      */
+    @Pure
     @IntrinsicCandidate
     public static long decrementExact(long a) {
         if (a == Long.MIN_VALUE) {
@@ -1125,6 +1136,7 @@ public final @UsesObjectEquals class Math {
      * @throws ArithmeticException if the result overflows an int
      * @since 1.8
      */
+    @Pure
     @IntrinsicCandidate
     public static int negateExact(int a) {
         if (a == Integer.MIN_VALUE) {
@@ -1144,6 +1156,7 @@ public final @UsesObjectEquals class Math {
      * @throws ArithmeticException if the result overflows a long
      * @since 1.8
      */
+    @Pure
     @IntrinsicCandidate
     public static long negateExact(long a) {
         if (a == Long.MIN_VALUE) {
@@ -1162,6 +1175,7 @@ public final @UsesObjectEquals class Math {
      * @throws ArithmeticException if the {@code argument} overflows an int
      * @since 1.8
      */
+    @Pure
     public static int toIntExact(long value) {
         if ((int)value != value) {
             throw new ArithmeticException("integer overflow");
@@ -1177,6 +1191,7 @@ public final @UsesObjectEquals class Math {
      * @return the result
      * @since 9
      */
+    @Pure
     public static long multiplyFull(int x, int y) {
         return (long)x * (long)y;
     }
@@ -1190,6 +1205,7 @@ public final @UsesObjectEquals class Math {
      * @return the result
      * @since 9
      */
+    @Pure
     @IntrinsicCandidate
     public static long multiplyHigh(long x, long y) {
         if (x < 0 || y < 0) {
@@ -1253,6 +1269,7 @@ public final @UsesObjectEquals class Math {
      * @see #floor(double)
      * @since 1.8
      */
+    @Pure
     public static int floorDiv(int x, int y) {
         int r = x / y;
         // if the signs are different and modulo not zero, round down
@@ -1287,6 +1304,7 @@ public final @UsesObjectEquals class Math {
      * @see #floor(double)
      * @since 9
      */
+    @Pure
     public static long floorDiv(long x, int y) {
         return floorDiv(x, (long)y);
     }
@@ -1316,6 +1334,7 @@ public final @UsesObjectEquals class Math {
      * @see #floor(double)
      * @since 1.8
      */
+    @Pure
     public static long floorDiv(long x, long y) {
         long r = x / y;
         // if the signs are different and modulo not zero, round down
@@ -1370,6 +1389,7 @@ public final @UsesObjectEquals class Math {
      * @see #floorDiv(int, int)
      * @since 1.8
      */
+    @Pure
     public static int floorMod(int x, int y) {
         int mod = x % y;
         // if the signs are different and modulo not zero, adjust result
@@ -1401,6 +1421,7 @@ public final @UsesObjectEquals class Math {
      * @see #floorDiv(long, int)
      * @since 9
      */
+    @Pure
     public static int floorMod(long x, int y) {
         // Result cannot overflow the range of int.
         return (int)floorMod(x, (long)y);
@@ -1428,6 +1449,7 @@ public final @UsesObjectEquals class Math {
      * @see #floorDiv(long, long)
      * @since 1.8
      */
+    @Pure
     public static long floorMod(long x, long y) {
         long mod = x % y;
         // if the signs are different and modulo not zero, adjust result
@@ -1820,6 +1842,7 @@ public final @UsesObjectEquals class Math {
      *
      * @since 9
      */
+    @Pure
     @IntrinsicCandidate
     public static double fma(double a, double b, double c) {
         /*
@@ -1934,6 +1957,7 @@ public final @UsesObjectEquals class Math {
      *
      * @since 9
      */
+    @Pure
     @IntrinsicCandidate
     public static float fma(float a, float b, float c) {
         if (Float.isFinite(a) && Float.isFinite(b) && Float.isFinite(c)) {
@@ -2673,6 +2697,7 @@ public final @UsesObjectEquals class Math {
      * infinity.
      * @since 1.8
      */
+    @Pure
     public static double nextDown(double d) {
         if (Double.isNaN(d) || d == Double.NEGATIVE_INFINITY)
             return d;
@@ -2710,6 +2735,7 @@ public final @UsesObjectEquals class Math {
      * infinity.
      * @since 1.8
      */
+    @Pure
     public static float nextDown(float f) {
         if (Float.isNaN(f) || f == Float.NEGATIVE_INFINITY)
             return f;

@@ -1601,6 +1601,7 @@ public class Arrays {
      *         that this guarantees that the return value will be &gt;= 0 if
      *         and only if the key is found.
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(long[] a, long key) {
         return binarySearch0(a, 0, a.length, key);
     }
@@ -1637,6 +1638,7 @@ public class Arrays {
      *         if {@code fromIndex < 0 or toIndex > a.length}
      * @since 1.6
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(long[] a, @IndexOrHigh({"#1"}) int fromIndex, @IndexOrHigh({"#1"}) int toIndex,
                                    long key) {
         rangeCheck(a.length, fromIndex, toIndex);
@@ -1682,6 +1684,7 @@ public class Arrays {
      *         that this guarantees that the return value will be &gt;= 0 if
      *         and only if the key is found.
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(int[] a, int key) {
         return binarySearch0(a, 0, a.length, key);
     }
@@ -1718,6 +1721,7 @@ public class Arrays {
      *         if {@code fromIndex < 0 or toIndex > a.length}
      * @since 1.6
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(int[] a, @IndexOrHigh({"#1"}) int fromIndex, @IndexOrHigh({"#1"}) int toIndex,
                                    int key) {
         rangeCheck(a.length, fromIndex, toIndex);
@@ -1763,6 +1767,7 @@ public class Arrays {
      *         that this guarantees that the return value will be &gt;= 0 if
      *         and only if the key is found.
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(short[] a, short key) {
         return binarySearch0(a, 0, a.length, key);
     }
@@ -1799,6 +1804,7 @@ public class Arrays {
      *         if {@code fromIndex < 0 or toIndex > a.length}
      * @since 1.6
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(short[] a, @IndexOrHigh({"#1"}) int fromIndex, @IndexOrHigh({"#1"}) int toIndex,
                                    short key) {
         rangeCheck(a.length, fromIndex, toIndex);
@@ -1844,6 +1850,7 @@ public class Arrays {
      *         that this guarantees that the return value will be &gt;= 0 if
      *         and only if the key is found.
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(char[] a, char key) {
         return binarySearch0(a, 0, a.length, key);
     }
@@ -1880,6 +1887,7 @@ public class Arrays {
      *         if {@code fromIndex < 0 or toIndex > a.length}
      * @since 1.6
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(char[] a, @IndexOrHigh({"#1"}) int fromIndex, @IndexOrHigh({"#1"}) int toIndex,
                                    char key) {
         rangeCheck(a.length, fromIndex, toIndex);
@@ -1925,6 +1933,7 @@ public class Arrays {
      *         that this guarantees that the return value will be &gt;= 0 if
      *         and only if the key is found.
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(byte[] a, byte key) {
         return binarySearch0(a, 0, a.length, key);
     }
@@ -1961,6 +1970,7 @@ public class Arrays {
      *         if {@code fromIndex < 0 or toIndex > a.length}
      * @since 1.6
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(byte[] a, @IndexOrHigh({"#1"}) int fromIndex, @IndexOrHigh({"#1"}) int toIndex,
                                    byte key) {
         rangeCheck(a.length, fromIndex, toIndex);
@@ -2007,6 +2017,7 @@ public class Arrays {
      *         that this guarantees that the return value will be &gt;= 0 if
      *         and only if the key is found.
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(double[] a, double key) {
         return binarySearch0(a, 0, a.length, key);
     }
@@ -2044,6 +2055,7 @@ public class Arrays {
      *         if {@code fromIndex < 0 or toIndex > a.length}
      * @since 1.6
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(double[] a, @IndexOrHigh({"#1"}) int fromIndex, @IndexOrHigh({"#1"}) int toIndex,
                                    double key) {
         rangeCheck(a.length, fromIndex, toIndex);
@@ -2098,6 +2110,7 @@ public class Arrays {
      *         that this guarantees that the return value will be &gt;= 0 if
      *         and only if the key is found.
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(float[] a, float key) {
         return binarySearch0(a, 0, a.length, key);
     }
@@ -2135,6 +2148,7 @@ public class Arrays {
      *         if {@code fromIndex < 0 or toIndex > a.length}
      * @since 1.6
      */
+    @Pure
     public static @SearchIndexFor({"#1"}) int binarySearch(float[] a, @IndexOrHigh({"#1"}) int fromIndex, @IndexOrHigh({"#1"}) int toIndex,
                                    float key) {
         rangeCheck(a.length, fromIndex, toIndex);
@@ -2197,6 +2211,7 @@ public class Arrays {
      * @throws ClassCastException if the search key is not comparable to the
      *         elements of the array.
      */
+    @Pure
     @CFComment("nullness: array components and key need to be non-null.")
     public static @SearchIndexFor({"#1"}) int binarySearch(@PolyInterned Object[] a, @PolyInterned Object key) {
         return binarySearch0(a, 0, a.length, key);
@@ -2242,6 +2257,7 @@ public class Arrays {
      *         if {@code fromIndex < 0 or toIndex > a.length}
      * @since 1.6
      */
+    @Pure
     @CFComment("nullness: array components and key need to be non-null.")
     public static @SearchIndexFor({"#1"}) int binarySearch(@PolyInterned Object[] a, @IndexOrHigh({"#1"}) int fromIndex, @IndexOrHigh({"#1"}) int toIndex,
                                    @PolyInterned Object key) {
@@ -2439,6 +2455,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static boolean equals(@PolySigned long[] a, @IndexOrHigh({"#1"}) int aFromIndex, @IndexOrHigh({"#1"}) int aToIndex,
                                  @PolySigned long[] b, @IndexOrHigh({"#4"}) int bFromIndex, @IndexOrHigh({"#4"}) int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -2512,6 +2529,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static boolean equals(@PolySigned int[] a, @IndexOrHigh({"#1"}) int aFromIndex, @IndexOrHigh({"#1"}) int aToIndex,
                                  @PolySigned int[] b, @IndexOrHigh({"#4"}) int bFromIndex, @IndexOrHigh({"#4"}) int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -2585,6 +2603,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static boolean equals(@PolySigned short[] a, @IndexOrHigh({"#1"}) int aFromIndex, @IndexOrHigh({"#1"}) int aToIndex,
                                  @PolySigned short[] b, @IndexOrHigh({"#4"}) int bFromIndex, @IndexOrHigh({"#4"}) int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -2659,6 +2678,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static boolean equals(@PolySigned char[] a, @IndexOrHigh({"#1"}) int aFromIndex, @IndexOrHigh({"#1"}) int aToIndex,
                                  @PolySigned char[] b, @IndexOrHigh({"#4"}) int bFromIndex, @IndexOrHigh({"#4"}) int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -2733,6 +2753,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static boolean equals(@PolySigned byte[] a, @IndexOrHigh({"#1"}) int aFromIndex, @IndexOrHigh({"#1"}) int aToIndex,
                                  @PolySigned byte[] b, @IndexOrHigh({"#4"}) int bFromIndex, @IndexOrHigh({"#4"}) int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -2806,6 +2827,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static boolean equals(boolean[] a, @IndexOrHigh({"#1"}) int aFromIndex, @IndexOrHigh({"#1"}) int aToIndex,
                                  boolean[] b, @IndexOrHigh({"#4"}) int bFromIndex, @IndexOrHigh({"#4"}) int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -2891,6 +2913,7 @@ public class Arrays {
      * @see Double#equals(Object)
      * @since 9
      */
+    @Pure
     public static boolean equals(double[] a, @IndexOrHigh({"#1"}) int aFromIndex, @IndexOrHigh({"#1"}) int aToIndex,
                                  double[] b, @IndexOrHigh({"#4"}) int bFromIndex, @IndexOrHigh({"#4"}) int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -2975,6 +2998,7 @@ public class Arrays {
      * @see Float#equals(Object)
      * @since 9
      */
+    @Pure
     public static boolean equals(float[] a, @IndexOrHigh({"#1"}) int aFromIndex, @IndexOrHigh({"#1"}) int aToIndex,
                                  float[] b, @IndexOrHigh({"#4"}) int bFromIndex, @IndexOrHigh({"#4"}) int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -3058,6 +3082,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static boolean equals(@PolyNull Object[] a, @IndexOrHigh({"#1"}) int aFromIndex, @IndexOrHigh({"#1"}) int aToIndex,
                                  @PolyNull Object[] b, @IndexOrHigh({"#4"}) int bFromIndex, @IndexOrHigh({"#4"}) int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -5532,6 +5557,7 @@ public class Arrays {
      * @return a {@code Stream} for the array
      * @since 1.8
      */
+    @SideEffectFree
     public static <T> Stream<T> stream(T[] array) {
         return stream(array, 0, array.length);
     }
@@ -5551,6 +5577,7 @@ public class Arrays {
      *         the array size
      * @since 1.8
      */
+    @SideEffectFree
     public static <T> Stream<T> stream(T[] array, int startInclusive, int endExclusive) {
         return StreamSupport.stream(spliterator(array, startInclusive, endExclusive), false);
     }
@@ -5563,6 +5590,7 @@ public class Arrays {
      * @return an {@code IntStream} for the array
      * @since 1.8
      */
+    @SideEffectFree
     public static IntStream stream(int[] array) {
         return stream(array, 0, array.length);
     }
@@ -5581,6 +5609,7 @@ public class Arrays {
      *         the array size
      * @since 1.8
      */
+    @SideEffectFree
     public static IntStream stream(int[] array, int startInclusive, int endExclusive) {
         return StreamSupport.intStream(spliterator(array, startInclusive, endExclusive), false);
     }
@@ -5593,6 +5622,7 @@ public class Arrays {
      * @return a {@code LongStream} for the array
      * @since 1.8
      */
+    @SideEffectFree
     public static LongStream stream(long[] array) {
         return stream(array, 0, array.length);
     }
@@ -5611,6 +5641,7 @@ public class Arrays {
      *         the array size
      * @since 1.8
      */
+    @SideEffectFree
     public static LongStream stream(long[] array, int startInclusive, int endExclusive) {
         return StreamSupport.longStream(spliterator(array, startInclusive, endExclusive), false);
     }
@@ -5623,6 +5654,7 @@ public class Arrays {
      * @return a {@code DoubleStream} for the array
      * @since 1.8
      */
+    @SideEffectFree
     public static DoubleStream stream(double[] array) {
         return stream(array, 0, array.length);
     }
@@ -5641,6 +5673,7 @@ public class Arrays {
      *         the array size
      * @since 1.8
      */
+    @SideEffectFree
     public static DoubleStream stream(double[] array, int startInclusive, int endExclusive) {
         return StreamSupport.doubleStream(spliterator(array, startInclusive, endExclusive), false);
     }
@@ -5691,6 +5724,7 @@ public class Arrays {
      *         lexicographically greater than the second array
      * @since 9
      */
+    @Pure
     public static int compare(boolean @Nullable [] a, boolean @Nullable [] b) {
         if (a == b)
             return 0;
@@ -5767,6 +5801,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int compare(boolean[] a, int aFromIndex, int aToIndex,
                               boolean[] b, int bFromIndex, int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -5827,6 +5862,7 @@ public class Arrays {
      *         lexicographically greater than the second array
      * @since 9
      */
+    @Pure
     public static int compare(byte @Nullable [] a, byte @Nullable [] b) {
         if (a == b)
             return 0;
@@ -5902,6 +5938,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int compare(byte[] a, int aFromIndex, int aToIndex,
                               byte[] b, int bFromIndex, int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -5955,6 +5992,7 @@ public class Arrays {
      *         lexicographically greater than the second array
      * @since 9
      */
+    @Pure
     public static int compareUnsigned(@Unsigned byte @Nullable [] a, @Unsigned byte @Nullable [] b) {
         if (a == b)
             return 0;
@@ -6022,6 +6060,7 @@ public class Arrays {
      *         if either array is null
      * @since 9
      */
+    @Pure
     public static int compareUnsigned(@Unsigned byte[] a, @IndexFor("#1") int aFromIndex, @IndexFor("#1") int aToIndex,
                                       @Unsigned byte[] b, @IndexFor("#3") int bFromIndex, @IndexFor("#3") int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -6082,6 +6121,7 @@ public class Arrays {
      *         lexicographically greater than the second array
      * @since 9
      */
+    @Pure
     public static int compare(short @Nullable [] a, short @Nullable [] b) {
         if (a == b)
             return 0;
@@ -6157,6 +6197,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int compare(short[] a, int aFromIndex, int aToIndex,
                               short[] b, int bFromIndex, int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -6210,6 +6251,7 @@ public class Arrays {
      *         lexicographically greater than the second array
      * @since 9
      */
+    @Pure
     public static int compareUnsigned(@Unsigned short @Nullable [] a, @Unsigned short @Nullable [] b) {
         if (a == b)
             return 0;
@@ -6276,6 +6318,7 @@ public class Arrays {
      *         if either array is null
      * @since 9
      */
+    @Pure
     public static int compareUnsigned(@Unsigned short[] a, @IndexFor("#1") int aFromIndex, @IndexFor("#1") int aToIndex,
                                       @Unsigned short[] b, @IndexFor("#3") int bFromIndex, @IndexFor("#3") int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -6336,6 +6379,7 @@ public class Arrays {
      *         lexicographically greater than the second array
      * @since 9
      */
+    @Pure
     public static int compare(char @Nullable [] a, char @Nullable [] b) {
         if (a == b)
             return 0;
@@ -6411,6 +6455,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int compare(char[] a, int aFromIndex, int aToIndex,
                               char[] b, int bFromIndex, int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -6471,6 +6516,7 @@ public class Arrays {
      *         lexicographically greater than the second array
      * @since 9
      */
+    @Pure
     public static int compare(int @Nullable [] a, int @Nullable [] b) {
         if (a == b)
             return 0;
@@ -6546,6 +6592,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int compare(int[] a, int aFromIndex, int aToIndex,
                               int[] b, int bFromIndex, int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -6599,6 +6646,7 @@ public class Arrays {
      *         lexicographically greater than the second array
      * @since 9
      */
+    @Pure
     public static int compareUnsigned(@Unsigned int @Nullable [] a, @Unsigned int @Nullable [] b) {
         if (a == b)
             return 0;
@@ -6665,6 +6713,7 @@ public class Arrays {
      *         if either array is null
      * @since 9
      */
+    @Pure
     public static int compareUnsigned(@Unsigned int[] a, @IndexFor("#1") int aFromIndex, @IndexFor("#1") int aToIndex,
                                       @Unsigned int[] b, @IndexFor("#3") int bFromIndex, @IndexFor("#3") int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -6725,6 +6774,7 @@ public class Arrays {
      *         lexicographically greater than the second array
      * @since 9
      */
+    @Pure
     public static int compare(long @Nullable [] a, long @Nullable [] b) {
         if (a == b)
             return 0;
@@ -6800,6 +6850,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int compare(long[] a, int aFromIndex, int aToIndex,
                               long[] b, int bFromIndex, int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -6853,6 +6904,7 @@ public class Arrays {
      *         lexicographically greater than the second array
      * @since 9
      */
+    @Pure
     public static int compareUnsigned(@Unsigned long @Nullable [] a, @Unsigned long @Nullable [] b) {
         if (a == b)
             return 0;
@@ -6919,6 +6971,7 @@ public class Arrays {
      *         if either array is null
      * @since 9
      */
+    @Pure
     public static int compareUnsigned(@Unsigned long[] a, @IndexFor("#1") int aFromIndex, @IndexFor("#1") int aToIndex,
                                       @Unsigned long[] b, @IndexFor("#3") int bFromIndex, @IndexFor("#3") int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -6979,6 +7032,7 @@ public class Arrays {
      *         lexicographically greater than the second array
      * @since 9
      */
+    @Pure
     public static int compare(float @Nullable [] a, float @Nullable [] b) {
         if (a == b)
             return 0;
@@ -7054,6 +7108,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int compare(float[] a, int aFromIndex, int aToIndex,
                               float[] b, int bFromIndex, int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -7114,6 +7169,7 @@ public class Arrays {
      *         lexicographically greater than the second array
      * @since 9
      */
+    @Pure
     public static int compare(double @Nullable [] a, double @Nullable [] b) {
         if (a == b)
             return 0;
@@ -7189,6 +7245,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int compare(double[] a, int aFromIndex, int aToIndex,
                               double[] b, int bFromIndex, int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -7259,6 +7316,7 @@ public class Arrays {
      *         lexicographically greater than the second array
      * @since 9
      */
+    @Pure
     public static <T extends Comparable<? super T>> int compare(@PolyNull T @Nullable [] a, @PolyNull T @Nullable [] b) {
         if (a == b)
             return 0;
@@ -7349,6 +7407,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static <T extends Comparable<? super T>> int compare(
             T[] a, int aFromIndex, int aToIndex,
             T[] b, int bFromIndex, int bToIndex) {
@@ -7561,6 +7620,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int mismatch(boolean[] a, boolean[] b) {
         int length = Math.min(a.length, b.length); // Check null array refs
         if (a == b)
@@ -7631,6 +7691,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int mismatch(boolean[] a, int aFromIndex, int aToIndex,
                                boolean[] b, int bFromIndex, int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -7688,6 +7749,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int mismatch(byte[] a, byte[] b) {
         int length = Math.min(a.length, b.length); // Check null array refs
         if (a == b)
@@ -7758,6 +7820,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int mismatch(byte[] a, int aFromIndex, int aToIndex,
                                byte[] b, int bFromIndex, int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -7815,6 +7878,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int mismatch(char[] a, char[] b) {
         int length = Math.min(a.length, b.length); // Check null array refs
         if (a == b)
@@ -7885,6 +7949,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int mismatch(char[] a, int aFromIndex, int aToIndex,
                                char[] b, int bFromIndex, int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -7942,6 +8007,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int mismatch(short[] a, short[] b) {
         int length = Math.min(a.length, b.length); // Check null array refs
         if (a == b)
@@ -8012,6 +8078,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int mismatch(short[] a, int aFromIndex, int aToIndex,
                                short[] b, int bFromIndex, int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -8069,6 +8136,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int mismatch(int[] a, int[] b) {
         int length = Math.min(a.length, b.length); // Check null array refs
         if (a == b)
@@ -8139,6 +8207,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int mismatch(int[] a, int aFromIndex, int aToIndex,
                                int[] b, int bFromIndex, int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -8196,6 +8265,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int mismatch(long[] a, long[] b) {
         int length = Math.min(a.length, b.length); // Check null array refs
         if (a == b)
@@ -8266,6 +8336,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int mismatch(long[] a, int aFromIndex, int aToIndex,
                                long[] b, int bFromIndex, int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -8323,6 +8394,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int mismatch(float[] a, float[] b) {
         int length = Math.min(a.length, b.length); // Check null array refs
         if (a == b)
@@ -8393,6 +8465,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int mismatch(float[] a, int aFromIndex, int aToIndex,
                                float[] b, int bFromIndex, int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -8450,6 +8523,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int mismatch(double[] a, double[] b) {
         int length = Math.min(a.length, b.length); // Check null array refs
         if (a == b)
@@ -8520,6 +8594,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int mismatch(double[] a, int aFromIndex, int aToIndex,
                                double[] b, int bFromIndex, int bToIndex) {
         rangeCheck(a.length, aFromIndex, aToIndex);
@@ -8577,6 +8652,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int mismatch(@PolyNull Object[] a, @PolyNull Object[] b) {
         int length = Math.min(a.length, b.length); // Check null array refs
         if (a == b)
@@ -8651,6 +8727,7 @@ public class Arrays {
      *         if either array is {@code null}
      * @since 9
      */
+    @Pure
     public static int mismatch(
             @PolyNull Object[] a, int aFromIndex, int aToIndex,
             @PolyNull Object[] b, int bFromIndex, int bToIndex) {

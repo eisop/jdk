@@ -226,6 +226,7 @@ public final @UsesObjectEquals class Objects {
      * @return {@code obj} if not {@code null}
      * @throws NullPointerException if {@code obj} is {@code null}
      */
+    @Pure
     @CFComment({"lock: TODO: treat like other nullness assertion methods in the Checker Framework."})
     @EnsuresNonNull("#1")
     public static <T> @NonNull T requireNonNull(@NonNull T obj) {
@@ -254,7 +255,7 @@ public final @UsesObjectEquals class Objects {
      * @throws NullPointerException if {@code obj} is {@code null}
      */
     @EnsuresNonNull("#1")
-    @SideEffectFree
+    @Pure
     public static <T> @NonNull T requireNonNull(@GuardSatisfied @NonNull @UnknownSignedness T obj, @Nullable String message) {
         if (obj == null)
             throw new NullPointerException(message);
@@ -315,6 +316,7 @@ public final @UsesObjectEquals class Objects {
      *        {@code defaultObj} is {@code null}
      * @since 9
      */
+    @Pure
     public static <T> @NonNull T requireNonNullElse(@Nullable T obj, @NonNull T defaultObj) {
         return (obj != null) ? obj : requireNonNull(defaultObj, "defaultObj");
     }
@@ -386,6 +388,7 @@ public final @UsesObjectEquals class Objects {
      * @throws IndexOutOfBoundsException if the {@code index} is out of bounds
      * @since 9
      */
+    @Pure
     @ForceInline
     public static
     int checkIndex(int index, int length) {
@@ -413,6 +416,7 @@ public final @UsesObjectEquals class Objects {
      * @throws IndexOutOfBoundsException if the sub-range is out of bounds
      * @since 9
      */
+    @Pure
     public static
     int checkFromToIndex(int fromIndex, int toIndex, int length) {
         return Preconditions.checkFromToIndex(fromIndex, toIndex, length, null);
@@ -439,6 +443,7 @@ public final @UsesObjectEquals class Objects {
      * @throws IndexOutOfBoundsException if the sub-range is out of bounds
      * @since 9
      */
+    @Pure
     public static
     int checkFromIndexSize(int fromIndex, int size, int length) {
         return Preconditions.checkFromIndexSize(fromIndex, size, length, null);

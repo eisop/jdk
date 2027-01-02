@@ -135,6 +135,7 @@ public abstract class Enum<E extends Enum<E>>
      *
      * @return the ordinal of this enumeration constant
      */
+    @Pure
     public final @NonNegative int ordinal() {
         return ordinal;
     }
@@ -234,6 +235,7 @@ public abstract class Enum<E extends Enum<E>>
      * @return the Class object corresponding to this enum constant's
      *     enum type
      */
+    @Pure
     @SuppressWarnings("unchecked")
     public final Class<@Tainted E> getDeclaringClass() {
         Class<?> clazz = getClass();

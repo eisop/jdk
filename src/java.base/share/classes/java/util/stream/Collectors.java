@@ -264,6 +264,7 @@ public final class Collectors {
      * @return a {@code Collector} which collects all the input elements into a
      * {@code Collection}, in encounter order
      */
+    @SideEffectFree
     public static <T, C extends Collection<T>>
     Collector<T, ?, C> toCollection(Supplier<C> collectionFactory) {
         return new CollectorImpl<>(collectionFactory, Collection<T>::add,
@@ -300,6 +301,7 @@ public final class Collectors {
      * <a href="../List.html#unmodifiable">unmodifiable List</a> in encounter order
      * @since 10
      */
+    @SideEffectFree
     public static <T>
     Collector<T, ?, List<T>> toUnmodifiableList() {
         return new CollectorImpl<>(ArrayList::new, List::add,
@@ -329,6 +331,7 @@ public final class Collectors {
      * @return a {@code Collector} which collects all the input elements into a
      * {@code Set}
      */
+    @SideEffectFree
     public static <T>
     Collector<T, ?, Set<T>> toSet() {
         return new CollectorImpl<>(HashSet::new, Set::add,
@@ -357,6 +360,7 @@ public final class Collectors {
      * <a href="../Set.html#unmodifiable">unmodifiable Set</a>
      * @since 10
      */
+    @SideEffectFree
     @SuppressWarnings("unchecked")
     public static <T>
     Collector<T, ?, Set<T>> toUnmodifiableSet() {
@@ -379,6 +383,7 @@ public final class Collectors {
      * @return a {@code Collector} that concatenates the input elements into a
      * {@code String}, in encounter order
      */
+    @SideEffectFree
     public static Collector<@Nullable CharSequence, ?, String> joining() {
         return new CollectorImpl<CharSequence, StringBuilder, String>(
                 StringBuilder::new, StringBuilder::append,
@@ -394,6 +399,7 @@ public final class Collectors {
      * @return A {@code Collector} which concatenates CharSequence elements,
      * separated by the specified delimiter, in encounter order
      */
+    @SideEffectFree
     public static Collector<@Nullable CharSequence, ?, String> joining(CharSequence delimiter) {
         return joining(delimiter, "", "");
     }
@@ -411,6 +417,7 @@ public final class Collectors {
      * @return A {@code Collector} which concatenates CharSequence elements,
      * separated by the specified delimiter, in encounter order
      */
+    @SideEffectFree
     public static Collector<@Nullable CharSequence, ?, String> joining(CharSequence delimiter,
                                                              CharSequence prefix,
                                                              CharSequence suffix) {
@@ -629,6 +636,7 @@ public final class Collectors {
      * @param <T> the type of the input elements
      * @return a {@code Collector} that counts the input elements
      */
+    @SideEffectFree
     public static <T> Collector<T, ?, Long>
     counting() {
         return summingLong(e -> 1L);
@@ -648,6 +656,7 @@ public final class Collectors {
      * @param comparator a {@code Comparator} for comparing elements
      * @return a {@code Collector} that produces the minimal value
      */
+    @SideEffectFree
     public static <T> Collector<T, ?, Optional<T>>
     minBy(Comparator<? super T> comparator) {
         return reducing(BinaryOperator.minBy(comparator));
@@ -667,6 +676,7 @@ public final class Collectors {
      * @param comparator a {@code Comparator} for comparing elements
      * @return a {@code Collector} that produces the maximal value
      */
+    @SideEffectFree
     public static <T> Collector<T, ?, Optional<T>>
     maxBy(Comparator<? super T> comparator) {
         return reducing(BinaryOperator.maxBy(comparator));
@@ -681,6 +691,7 @@ public final class Collectors {
      * @param mapper a function extracting the property to be summed
      * @return a {@code Collector} that produces the sum of a derived property
      */
+    @SideEffectFree
     public static <T> Collector<T, ?, Integer>
     summingInt(ToIntFunction<? super T> mapper) {
         return new CollectorImpl<>(
@@ -699,6 +710,7 @@ public final class Collectors {
      * @param mapper a function extracting the property to be summed
      * @return a {@code Collector} that produces the sum of a derived property
      */
+    @SideEffectFree
     public static <T> Collector<T, ?, Long>
     summingLong(ToLongFunction<? super T> mapper) {
         return new CollectorImpl<>(
@@ -724,6 +736,7 @@ public final class Collectors {
      * @param mapper a function extracting the property to be summed
      * @return a {@code Collector} that produces the sum of a derived property
      */
+    @SideEffectFree
     public static <T> Collector<T, ?, Double>
     summingDouble(ToDoubleFunction<? super T> mapper) {
         /*
@@ -791,6 +804,7 @@ public final class Collectors {
      * @return a {@code Collector} that produces the arithmetic mean of a
      * derived property
      */
+    @SideEffectFree
     public static <T> Collector<T, ?, Double>
     averagingInt(ToIntFunction<? super T> mapper) {
         return new CollectorImpl<>(
@@ -810,6 +824,7 @@ public final class Collectors {
      * @return a {@code Collector} that produces the arithmetic mean of a
      * derived property
      */
+    @SideEffectFree
     public static <T> Collector<T, ?, Double>
     averagingLong(ToLongFunction<? super T> mapper) {
         return new CollectorImpl<>(
@@ -842,6 +857,7 @@ public final class Collectors {
      * @return a {@code Collector} that produces the arithmetic mean of a
      * derived property
      */
+    @SideEffectFree
     public static <T> Collector<T, ?, Double>
     averagingDouble(ToDoubleFunction<? super T> mapper) {
         /*
@@ -878,6 +894,7 @@ public final class Collectors {
      * @see #reducing(BinaryOperator)
      * @see #reducing(Object, Function, BinaryOperator)
      */
+    @SideEffectFree
     public static <T> Collector<T, ?, T>
     reducing(T identity, BinaryOperator<T> op) {
         return new CollectorImpl<>(
@@ -921,6 +938,7 @@ public final class Collectors {
      * @see #reducing(Object, BinaryOperator)
      * @see #reducing(Object, Function, BinaryOperator)
      */
+    @SideEffectFree
     public static <T> Collector<T, ?, Optional<T>>
     reducing(BinaryOperator<T> op) {
         class OptionalBox implements Consumer<T> {
@@ -982,6 +1000,7 @@ public final class Collectors {
      * @see #reducing(Object, BinaryOperator)
      * @see #reducing(BinaryOperator)
      */
+    @SideEffectFree
     public static <T, U>
     Collector<T, ?, U> reducing(U identity,
                                 Function<? super T, ? extends U> mapper,
@@ -1030,6 +1049,7 @@ public final class Collectors {
      * @see #groupingBy(Function, Supplier, Collector)
      * @see #groupingByConcurrent(Function)
      */
+    @SideEffectFree
     public static <T, K> Collector<T, ?, Map<K, List<T>>>
     groupingBy(Function<? super T, ? extends K> classifier) {
         return groupingBy(classifier, toList());
@@ -1196,6 +1216,7 @@ public final class Collectors {
      * @see #groupingByConcurrent(Function, Collector)
      * @see #groupingByConcurrent(Function, Supplier, Collector)
      */
+    @SideEffectFree
     public static <T, K extends Object>
     Collector<T, ?, ConcurrentMap<K, List<T>>>
     groupingByConcurrent(Function<? super T, ? extends K> classifier) {
@@ -1354,6 +1375,7 @@ public final class Collectors {
      *
      * @see #partitioningBy(Predicate, Collector)
      */
+    @SideEffectFree
     public static <T>
     Collector<T, ?, Map<Boolean, List<T>>> partitioningBy(Predicate<? super T> predicate) {
         return partitioningBy(predicate, toList());
@@ -1468,6 +1490,7 @@ public final class Collectors {
      * @see #toMap(Function, Function, BinaryOperator, Supplier)
      * @see #toConcurrentMap(Function, Function)
      */
+    @SideEffectFree
     public static <T, K, U extends Object>
     Collector<T, ?, Map<K,U>> toMap(Function<? super T, ? extends K> keyMapper,
                                     Function<? super T, ? extends U> valueMapper) {
@@ -1505,6 +1528,7 @@ public final class Collectors {
      * @see #toUnmodifiableMap(Function, Function, BinaryOperator)
      * @since 10
      */
+    @SideEffectFree
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static <T, K extends Object, U extends Object>
     Collector<T, ?, Map<K,U>> toUnmodifiableMap(Function<? super T, ? extends K> keyMapper,
@@ -1572,6 +1596,7 @@ public final class Collectors {
      * @see #toMap(Function, Function, BinaryOperator, Supplier)
      * @see #toConcurrentMap(Function, Function, BinaryOperator)
      */
+    @SideEffectFree
     public static <T, K, U extends Object>
     Collector<T, ?, Map<K,U>> toMap(Function<? super T, ? extends K> keyMapper,
                                     Function<? super T, ? extends U> valueMapper,
@@ -1611,6 +1636,7 @@ public final class Collectors {
      * @see #toUnmodifiableMap(Function, Function)
      * @since 10
      */
+    @SideEffectFree
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static <T, K extends Object, U extends Object>
     Collector<T, ?, Map<K,U>> toUnmodifiableMap(Function<? super T, ? extends K> keyMapper,
@@ -1664,6 +1690,7 @@ public final class Collectors {
      * @see #toMap(Function, Function, BinaryOperator)
      * @see #toConcurrentMap(Function, Function, BinaryOperator, Supplier)
      */
+    @SideEffectFree
     public static <T, K, U extends Object, M extends Map<K, U>>
     Collector<T, ?, M> toMap(Function<? super T, ? extends K> keyMapper,
                              Function<? super T, ? extends U> valueMapper,
@@ -1727,6 +1754,7 @@ public final class Collectors {
      * @see #toConcurrentMap(Function, Function, BinaryOperator)
      * @see #toConcurrentMap(Function, Function, BinaryOperator, Supplier)
      */
+    @SideEffectFree
     public static <T, K extends Object, U extends Object>
     Collector<T, ?, ConcurrentMap<K,U>> toConcurrentMap(Function<? super T, ? extends K> keyMapper,
                                                         Function<? super T, ? extends U> valueMapper) {
@@ -1786,6 +1814,7 @@ public final class Collectors {
      * @see #toConcurrentMap(Function, Function, BinaryOperator, Supplier)
      * @see #toMap(Function, Function, BinaryOperator)
      */
+    @SideEffectFree
     public static <T, K extends Object, U extends Object>
     Collector<T, ?, ConcurrentMap<K,U>>
     toConcurrentMap(Function<? super T, ? extends K> keyMapper,
@@ -1828,6 +1857,7 @@ public final class Collectors {
      * @see #toConcurrentMap(Function, Function, BinaryOperator)
      * @see #toMap(Function, Function, BinaryOperator, Supplier)
      */
+    @SideEffectFree
     public static <T, K extends Object, U extends Object, M extends ConcurrentMap<K, U>>
     Collector<T, ?, M> toConcurrentMap(Function<? super T, ? extends K> keyMapper,
                                        Function<? super T, ? extends U> valueMapper,
@@ -1851,6 +1881,7 @@ public final class Collectors {
      * @see #summarizingDouble(ToDoubleFunction)
      * @see #summarizingLong(ToLongFunction)
      */
+    @SideEffectFree
     public static <T>
     Collector<T, ?, IntSummaryStatistics> summarizingInt(ToIntFunction<? super T> mapper) {
         return new CollectorImpl<T, IntSummaryStatistics, IntSummaryStatistics>(
@@ -1871,6 +1902,7 @@ public final class Collectors {
      * @see #summarizingDouble(ToDoubleFunction)
      * @see #summarizingInt(ToIntFunction)
      */
+    @SideEffectFree
     public static <T>
     Collector<T, ?, LongSummaryStatistics> summarizingLong(ToLongFunction<? super T> mapper) {
         return new CollectorImpl<T, LongSummaryStatistics, LongSummaryStatistics>(
@@ -1891,6 +1923,7 @@ public final class Collectors {
      * @see #summarizingLong(ToLongFunction)
      * @see #summarizingInt(ToIntFunction)
      */
+    @SideEffectFree
     public static <T>
     Collector<T, ?, DoubleSummaryStatistics> summarizingDouble(ToDoubleFunction<? super T> mapper) {
         return new CollectorImpl<T, DoubleSummaryStatistics, DoubleSummaryStatistics>(
