@@ -35,6 +35,7 @@
 
 package java.util.concurrent;
 
+import org.checkerframework.dataflow.qual.Pure;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.time.Duration;
@@ -479,6 +480,7 @@ public enum TimeUnit {
      * @throws NullPointerException if {@code chronoUnit} is null
      * @since 9
      */
+    @Pure
     public static TimeUnit of(ChronoUnit chronoUnit) {
         switch (Objects.requireNonNull(chronoUnit, "chronoUnit")) {
         case NANOS:   return TimeUnit.NANOSECONDS;

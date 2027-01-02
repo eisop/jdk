@@ -8620,6 +8620,7 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
      * @return a {@code Character} instance representing {@code c}.
      * @since  1.5
      */
+    @SideEffectFree
     @IntrinsicCandidate
     public static @NewObject @PolyValue Character valueOf(@PolyValue char c) {
         if (c <= 127) { // must cache

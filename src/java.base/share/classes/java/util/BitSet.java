@@ -205,6 +205,7 @@ public class BitSet implements Cloneable, java.io.Serializable {
      * @return a {@code BitSet} containing all the bits in the long array
      * @since 1.7
      */
+    @SideEffectFree
     public static BitSet valueOf(long[] longs) {
         int n;
         for (n = longs.length; n > 0 && longs[n - 1] == 0; n--)
@@ -256,6 +257,7 @@ public class BitSet implements Cloneable, java.io.Serializable {
      * @return a {@code BitSet} containing all the bits in the byte array
      * @since 1.7
      */
+    @SideEffectFree
     public static BitSet valueOf(byte[] bytes) {
         return BitSet.valueOf(ByteBuffer.wrap(bytes));
     }

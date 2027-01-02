@@ -24,6 +24,7 @@
  */
 package java.util.function;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.util.Objects;
@@ -57,6 +58,7 @@ public interface BinaryOperator<T> extends BiFunction<T,T,T> {
      *         according to the supplied {@code Comparator}
      * @throws NullPointerException if the argument is null
      */
+    @SideEffectFree
     public static <T> BinaryOperator<T> minBy(Comparator<? super T> comparator) {
         Objects.requireNonNull(comparator);
         return (a, b) -> comparator.compare(a, b) <= 0 ? a : b;
@@ -72,6 +74,7 @@ public interface BinaryOperator<T> extends BiFunction<T,T,T> {
      *         according to the supplied {@code Comparator}
      * @throws NullPointerException if the argument is null
      */
+    @SideEffectFree
     public static <T> BinaryOperator<T> maxBy(Comparator<? super T> comparator) {
         Objects.requireNonNull(comparator);
         return (a, b) -> comparator.compare(a, b) >= 0 ? a : b;

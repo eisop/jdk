@@ -231,6 +231,7 @@ public final class Year
      * @return the year, not null
      * @throws DateTimeException if the field is invalid
      */
+    @SideEffectFree
     public static Year of(int isoYear) {
         YEAR.checkValidValue(isoYear);
         return new Year(isoYear);
@@ -320,6 +321,7 @@ public final class Year
      * @param year  the year to check
      * @return true if the year is leap, false otherwise
      */
+    @Pure
     public static boolean isLeap(long year) {
         return ((year & 3) == 0) && ((year % 100) != 0 || (year % 400) == 0);
     }

@@ -277,6 +277,7 @@ public final class Instant
      *
      * @return the current instant using the system clock, not null
      */
+    @SideEffectFree
     public static Instant now() {
         return Clock.currentInstant();
     }
@@ -308,6 +309,7 @@ public final class Instant
      * @return an instant, not null
      * @throws DateTimeException if the instant exceeds the maximum or minimum instant
      */
+    @SideEffectFree
     public static Instant ofEpochSecond(long epochSecond) {
         return create(epochSecond, 0);
     }
@@ -332,6 +334,7 @@ public final class Instant
      * @throws DateTimeException if the instant exceeds the maximum or minimum instant
      * @throws ArithmeticException if numeric overflow occurs
      */
+    @SideEffectFree
     public static Instant ofEpochSecond(long epochSecond, long nanoAdjustment) {
         long secs = Math.addExact(epochSecond, Math.floorDiv(nanoAdjustment, NANOS_PER_SECOND));
         int nos = (int)Math.floorMod(nanoAdjustment, NANOS_PER_SECOND);
@@ -348,6 +351,7 @@ public final class Instant
      * @return an instant, not null
      * @throws DateTimeException if the instant exceeds the maximum or minimum instant
      */
+    @SideEffectFree
     public static Instant ofEpochMilli(long epochMilli) {
         long secs = Math.floorDiv(epochMilli, 1000);
         int mos = Math.floorMod(epochMilli, 1000);

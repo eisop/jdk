@@ -61,6 +61,8 @@
  */
 package java.time;
 
+import org.checkerframework.dataflow.qual.Pure;
+
 import static java.time.temporal.ChronoField.MONTH_OF_YEAR;
 import static java.time.temporal.ChronoUnit.MONTHS;
 
@@ -182,6 +184,7 @@ public enum Month implements TemporalAccessor, TemporalAdjuster {
      * @return the month-of-year, not null
      * @throws DateTimeException if the month-of-year is invalid
      */
+    @Pure
     public static Month of(int month) {
         if (month < 1 || month > 12) {
             throw new DateTimeException("Invalid value for MonthOfYear: " + month);

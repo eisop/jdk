@@ -164,6 +164,7 @@ public abstract class Clock implements InstantSource {
      *
      * @return a clock that uses the best available system clock in the UTC zone, not null
      */
+    @SideEffectFree
     public static Clock systemUTC() {
         return SystemClock.UTC;
     }
@@ -206,6 +207,7 @@ public abstract class Clock implements InstantSource {
      * @param zone  the time-zone to use to convert the instant to date-time, not null
      * @return a clock that uses the best available system clock in the specified zone, not null
      */
+    @SideEffectFree
     public static Clock system(ZoneId zone) {
         Objects.requireNonNull(zone, "zone");
         if (zone == ZoneOffset.UTC) {
@@ -235,6 +237,7 @@ public abstract class Clock implements InstantSource {
      * @return a clock that ticks in whole milliseconds using the specified zone, not null
      * @since 9
      */
+    @SideEffectFree
     public static Clock tickMillis(ZoneId zone) {
         return new TickClock(system(zone), NANOS_PER_MILLI);
     }
@@ -259,6 +262,7 @@ public abstract class Clock implements InstantSource {
      * @param zone  the time-zone to use to convert the instant to date-time, not null
      * @return a clock that ticks in whole seconds using the specified zone, not null
      */
+    @SideEffectFree
     public static Clock tickSeconds(ZoneId zone) {
         return new TickClock(system(zone), NANOS_PER_SECOND);
     }
@@ -282,6 +286,7 @@ public abstract class Clock implements InstantSource {
      * @param zone  the time-zone to use to convert the instant to date-time, not null
      * @return a clock that ticks in whole minutes using the specified zone, not null
      */
+    @SideEffectFree
     public static Clock tickMinutes(ZoneId zone) {
         return new TickClock(system(zone), NANOS_PER_MINUTE);
     }
@@ -317,6 +322,7 @@ public abstract class Clock implements InstantSource {
      *  divisible into one second
      * @throws ArithmeticException if the duration is too large to be represented as nanos
      */
+    @SideEffectFree
     public static Clock tick(Clock baseClock, Duration tickDuration) {
         Objects.requireNonNull(baseClock, "baseClock");
         Objects.requireNonNull(tickDuration, "tickDuration");
@@ -352,6 +358,7 @@ public abstract class Clock implements InstantSource {
      * @param zone  the time-zone to use to convert the instant to date-time, not null
      * @return a clock that always returns the same instant, not null
      */
+    @SideEffectFree
     public static Clock fixed(Instant fixedInstant, ZoneId zone) {
         Objects.requireNonNull(fixedInstant, "fixedInstant");
         Objects.requireNonNull(zone, "zone");
@@ -378,6 +385,7 @@ public abstract class Clock implements InstantSource {
      * @param offsetDuration  the duration to add, not null
      * @return a clock based on the base clock with the duration added, not null
      */
+    @SideEffectFree
     public static Clock offset(Clock baseClock, Duration offsetDuration) {
         Objects.requireNonNull(baseClock, "baseClock");
         Objects.requireNonNull(offsetDuration, "offsetDuration");

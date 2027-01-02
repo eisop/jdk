@@ -183,6 +183,7 @@ public final class Period
      * @param years  the number of years, positive or negative
      * @return the period of years, not null
      */
+    @SideEffectFree
     public static Period ofYears(int years) {
         return create(years, 0, 0);
     }
@@ -196,6 +197,7 @@ public final class Period
      * @param months  the number of months, positive or negative
      * @return the period of months, not null
      */
+    @SideEffectFree
     public static Period ofMonths(int months) {
         return create(0, months, 0);
     }
@@ -210,6 +212,7 @@ public final class Period
      * @param weeks  the number of weeks, positive or negative
      * @return the period, with the input weeks converted to days, not null
      */
+    @SideEffectFree
     public static Period ofWeeks(int weeks) {
         return create(0, 0, Math.multiplyExact(weeks, 7));
     }
@@ -223,6 +226,7 @@ public final class Period
      * @param days  the number of days, positive or negative
      * @return the period of days, not null
      */
+    @SideEffectFree
     public static Period ofDays(int days) {
         return create(0, 0, days);
     }
@@ -238,6 +242,7 @@ public final class Period
      * @param days  the amount of days, may be negative
      * @return the period of years, months and days, not null
      */
+    @SideEffectFree
     public static Period of(int years, int months, int days) {
         return create(years, months, days);
     }
@@ -391,6 +396,7 @@ public final class Period
      * @return the period between this date and the end date, not null
      * @see ChronoLocalDate#until(ChronoLocalDate)
      */
+    @SideEffectFree
     public static Period between(LocalDate startDateInclusive, LocalDate endDateExclusive) {
         return startDateInclusive.until(endDateExclusive);
     }
