@@ -928,6 +928,7 @@ public final class Locale implements Cloneable, Serializable {
      *
      * @return the default locale for this instance of the Java Virtual Machine
      */
+    @Pure
     public static Locale getDefault() {
         // do not synchronize this method - see 4071298
         return defaultLocale;
@@ -949,6 +950,7 @@ public final class Locale implements Cloneable, Serializable {
      * @see #setDefault(Locale.Category, Locale)
      * @since 1.7
      */
+    @Pure
     public static Locale getDefault(Locale.Category category) {
         // do not synchronize this method - see 4071298
         Objects.requireNonNull(category);

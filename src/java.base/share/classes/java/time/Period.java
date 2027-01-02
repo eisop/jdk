@@ -396,6 +396,7 @@ public final class Period
      * @return the period between this date and the end date, not null
      * @see ChronoLocalDate#until(ChronoLocalDate)
      */
+    @SideEffectFree
     public static Period between(LocalDate startDateInclusive, LocalDate endDateExclusive) {
         return startDateInclusive.until(endDateExclusive);
     }

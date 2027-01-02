@@ -29,6 +29,7 @@ package java.lang;
 import org.checkerframework.checker.interning.qual.UsesObjectEquals;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.checker.tainting.qual.Untainted;
+import org.checkerframework.dataflow.qual.Pure;
 import org.checkerframework.dataflow.qual.TerminatesExecution;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
@@ -72,6 +73,7 @@ public @UsesObjectEquals class Runtime {
      * @return  the {@code Runtime} object associated with the current
      *          Java application.
      */
+    @Pure
     public static Runtime getRuntime() {
         return currentRuntime;
     }
