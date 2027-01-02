@@ -649,6 +649,7 @@ public interface Map<K, V> {
          * @throws NullPointerException if e is null or if either of its key or value is null
          * @since 17
          */
+        @SideEffectFree
         @SuppressWarnings("unchecked")
         public static <K extends Object, V extends Object> Map.Entry<K, V> copyOf(Map.Entry<? extends K, ? extends V> e) {
             Objects.requireNonNull(e);
@@ -1387,6 +1388,7 @@ public interface Map<K, V> {
      * @since 9
      */
     @SuppressWarnings("unchecked")
+    @SideEffectFree
     static <K, V> Map<K, V> of() {
         return (Map<K,V>) ImmutableCollections.EMPTY_MAP;
     }
@@ -1404,6 +1406,7 @@ public interface Map<K, V> {
      *
      * @since 9
      */
+    @SideEffectFree
     static <K extends Object, V extends Object> @NonEmpty Map<K, V> of(K k1, V v1) {
         return new ImmutableCollections.Map1<>(k1, v1);
     }
@@ -1424,6 +1427,7 @@ public interface Map<K, V> {
      *
      * @since 9
      */
+    @SideEffectFree
     static <K extends Object, V extends Object> @NonEmpty Map<K, V> of(K k1, V v1, K k2, V v2) {
         return new ImmutableCollections.MapN<>(k1, v1, k2, v2);
     }
@@ -1446,6 +1450,7 @@ public interface Map<K, V> {
      *
      * @since 9
      */
+    @SideEffectFree
     static <K extends Object, V extends Object> @NonEmpty Map<K, V> of(K k1, V v1, K k2, V v2, K k3, V v3) {
         return new ImmutableCollections.MapN<>(k1, v1, k2, v2, k3, v3);
     }
@@ -1470,6 +1475,7 @@ public interface Map<K, V> {
      *
      * @since 9
      */
+    @SideEffectFree
     static <K extends Object, V extends Object> @NonEmpty Map<K, V> of(K k1, V v1, K k2, V v2, K k3, V v3, K k4, V v4) {
         return new ImmutableCollections.MapN<>(k1, v1, k2, v2, k3, v3, k4, v4);
     }
@@ -1496,6 +1502,7 @@ public interface Map<K, V> {
      *
      * @since 9
      */
+    @SideEffectFree
     static <K extends Object, V extends Object> @NonEmpty Map<K, V> of(K k1, V v1, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5) {
         return new ImmutableCollections.MapN<>(k1, v1, k2, v2, k3, v3, k4, v4, k5, v5);
     }
@@ -1524,6 +1531,7 @@ public interface Map<K, V> {
      *
      * @since 9
      */
+    @SideEffectFree
     static <K extends Object, V extends Object> @NonEmpty Map<K, V> of(K k1, V v1, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5,
                                K k6, V v6) {
         return new ImmutableCollections.MapN<>(k1, v1, k2, v2, k3, v3, k4, v4, k5, v5,
@@ -1556,6 +1564,7 @@ public interface Map<K, V> {
      *
      * @since 9
      */
+    @SideEffectFree
     static <K extends Object, V extends Object> @NonEmpty Map<K, V> of(K k1, V v1, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5,
                                K k6, V v6, K k7, V v7) {
         return new ImmutableCollections.MapN<>(k1, v1, k2, v2, k3, v3, k4, v4, k5, v5,
@@ -1590,6 +1599,7 @@ public interface Map<K, V> {
      *
      * @since 9
      */
+    @SideEffectFree
     static <K extends Object, V extends Object> @NonEmpty Map<K, V> of(K k1, V v1, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5,
                                K k6, V v6, K k7, V v7, K k8, V v8) {
         return new ImmutableCollections.MapN<>(k1, v1, k2, v2, k3, v3, k4, v4, k5, v5,
@@ -1626,6 +1636,7 @@ public interface Map<K, V> {
      *
      * @since 9
      */
+    @SideEffectFree
     static <K extends Object, V extends Object> @NonEmpty Map<K, V> of(K k1, V v1, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5,
                                K k6, V v6, K k7, V v7, K k8, V v8, K k9, V v9) {
         return new ImmutableCollections.MapN<>(k1, v1, k2, v2, k3, v3, k4, v4, k5, v5,
@@ -1664,6 +1675,7 @@ public interface Map<K, V> {
      *
      * @since 9
      */
+    @SideEffectFree
     static <K extends Object, V extends Object> @NonEmpty Map<K, V> of(K k1, V v1, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5,
                                K k6, V v6, K k7, V v7, K k8, V v8, K k9, V v9, K k10, V v10) {
         return new ImmutableCollections.MapN<>(k1, v1, k2, v2, k3, v3, k4, v4, k5, v5,
@@ -1703,6 +1715,7 @@ public interface Map<K, V> {
      */
     @SafeVarargs
     @SuppressWarnings("varargs")
+    @SideEffectFree
     static <K extends Object, V extends Object> @PolyNonEmpty Map<K, V> ofEntries(Entry<? extends K, ? extends V> @PolyNonEmpty... entries) {
         if (entries.length == 0) { // implicit null check of entries array
             @SuppressWarnings("unchecked")
@@ -1759,6 +1772,7 @@ public interface Map<K, V> {
      * @see Map#ofEntries Map.ofEntries()
      * @since 9
      */
+    @SideEffectFree
     static <K extends Object, V extends Object> Entry<K, V> entry(K k, V v) {
         // KeyValueHolder checks for nulls
         return new KeyValueHolder<>(k, v);

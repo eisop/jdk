@@ -1396,6 +1396,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
      * @param <T> type of elements
      * @return a stream builder
      */
+    @SideEffectFree
     public static<T> Builder<T> builder() {
         return new Streams.StreamBuilderImpl<>();
     }
@@ -1406,6 +1407,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
      * @param <T> the type of stream elements
      * @return an empty sequential stream
      */
+    @SideEffectFree
     public static<T> Stream<T> empty() {
         return StreamSupport.stream(Spliterators.<T>emptySpliterator(), false);
     }
@@ -1417,6 +1419,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
      * @param <T> the type of stream elements
      * @return a singleton sequential stream
      */
+    @SideEffectFree
     public static<T> @NonEmpty Stream<T> of(T t) {
         return StreamSupport.stream(new Streams.StreamBuilderImpl<>(t), false);
     }
@@ -1431,6 +1434,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
      *         is non-null, otherwise an empty stream
      * @since 9
      */
+    @SideEffectFree
     public static<T> Stream<T> ofNullable(@Nullable T t) {
         return t == null ? Stream.empty()
                          : StreamSupport.stream(new Streams.StreamBuilderImpl<>(t), false);
@@ -1443,6 +1447,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
      * @param values the elements of the new stream
      * @return the new stream
      */
+    @SideEffectFree
     @SafeVarargs
     @SuppressWarnings("varargs") // Creating a stream from an array is safe
     public static<T> @PolyNonEmpty Stream<T> of(T @PolyNonEmpty... values) {
@@ -1472,6 +1477,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
      *          a new element
      * @return a new sequential {@code Stream}
      */
+    @SideEffectFree
     public static<T> Stream<T> iterate(final T seed, final UnaryOperator<T> f) {
         Objects.requireNonNull(f);
         Spliterator<T> spliterator = new Spliterators.AbstractSpliterator<>(Long.MAX_VALUE,
@@ -1534,6 +1540,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
      * @return a new sequential {@code Stream}
      * @since 9
      */
+    @SideEffectFree
     public static<T> Stream<T> iterate(T seed, Predicate<? super T> hasNext, UnaryOperator<T> next) {
         Objects.requireNonNull(next);
         Objects.requireNonNull(hasNext);
@@ -1589,6 +1596,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
      * @param s the {@code Supplier} of generated elements
      * @return a new infinite sequential unordered {@code Stream}
      */
+    @SideEffectFree
     public static<T> Stream<T> generate(Supplier<? extends T> s) {
         Objects.requireNonNull(s);
         return StreamSupport.stream(
