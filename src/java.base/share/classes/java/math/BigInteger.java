@@ -1193,6 +1193,7 @@ public class BigInteger extends Number implements Comparable<BigInteger> {
      * @param  val value of the BigInteger to return.
      * @return a BigInteger with the specified value.
      */
+    @SideEffectFree
     public static BigInteger valueOf(long val) {
         // If -MAX_CONSTANT < val < MAX_CONSTANT, return stashed constant
         if (val == 0)

@@ -1282,6 +1282,7 @@ public class BigDecimal extends Number implements Comparable<BigDecimal> {
      * @return a {@code BigDecimal} whose value is
      *         <code>(unscaledVal &times; 10<sup>-scale</sup>)</code>.
      */
+    @SideEffectFree
     public static BigDecimal valueOf(long unscaledVal, int scale) {
         if (scale == 0)
             return valueOf(unscaledVal);
@@ -1304,6 +1305,7 @@ public class BigDecimal extends Number implements Comparable<BigDecimal> {
      * @param val value of the {@code BigDecimal}.
      * @return a {@code BigDecimal} whose value is {@code val}.
      */
+    @SideEffectFree
     public static BigDecimal valueOf(long val) {
         if (val >= 0 && val < ZERO_THROUGH_TEN.length)
             return ZERO_THROUGH_TEN[(int)val];
@@ -1356,6 +1358,7 @@ public class BigDecimal extends Number implements Comparable<BigDecimal> {
      * @throws NumberFormatException if {@code val} is infinite or NaN.
      * @since  1.5
      */
+    @SideEffectFree
     public static BigDecimal valueOf(double val) {
         // Reminder: a zero double returns '0.0', so we cannot fastpath
         // to use the constant ZERO.  This might be important enough to

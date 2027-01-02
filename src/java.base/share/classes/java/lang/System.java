@@ -525,6 +525,7 @@ public final @UsesObjectEquals class System {
      *          the current time and midnight, January 1, 1970 UTC.
      * @see     java.util.Date
      */
+    @SideEffectFree
     @IntrinsicCandidate
     public static native long currentTimeMillis();
 
@@ -569,6 +570,7 @@ public final @UsesObjectEquals class System {
      *         high-resolution time source, in nanoseconds
      * @since 1.5
      */
+    @SideEffectFree
     @IntrinsicCandidate
     public static native long nanoTime();
 
@@ -1122,6 +1124,8 @@ public final @UsesObjectEquals class System {
      * @see    #getenv()
      * @see    ProcessBuilder#environment()
      */
+    @CFComment("purity: assumes that the permission check of a security manager has no side effects")
+    @Pure
     public static @Nullable String getenv(String name) {
         @SuppressWarnings("removal")
         SecurityManager sm = getSecurityManager();
@@ -1172,6 +1176,8 @@ public final @UsesObjectEquals class System {
      * @see    ProcessBuilder#environment()
      * @since  1.5
      */
+    @CFComment("purity: not @Pure, because the specification permits a new view for each call")
+    @SideEffectFree
     public static java.util.Map<String,String> getenv() {
         @SuppressWarnings("removal")
         SecurityManager sm = getSecurityManager();
