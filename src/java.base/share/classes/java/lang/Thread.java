@@ -270,6 +270,7 @@ public
      *
      * @return  the currently executing thread.
      */
+    @SideEffectFree
     @IntrinsicCandidate
     public static native Thread currentThread();
 
