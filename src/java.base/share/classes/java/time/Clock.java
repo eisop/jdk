@@ -164,7 +164,7 @@ public abstract class Clock implements InstantSource {
      *
      * @return a clock that uses the best available system clock in the UTC zone, not null
      */
-    @Pure
+    @SideEffectFree
     public static Clock systemUTC() {
         return SystemClock.UTC;
     }

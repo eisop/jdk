@@ -950,7 +950,6 @@ public final class Locale implements Cloneable, Serializable {
      * @see #setDefault(Locale.Category, Locale)
      * @since 1.7
      */
-    @Pure
     public static Locale getDefault(Locale.Category category) {
         // do not synchronize this method - see 4071298
         Objects.requireNonNull(category);
